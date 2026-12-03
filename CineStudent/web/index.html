@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineStudent | Watch • Discover • Enjoy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- Toast Container -->
+    <div id="toastContainer" class="fixed top-4 right-4 z-[120] flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+    <!-- 1. TOP UTILITY BAR (Đã xóa huy hiệu thừa góc trái) -->
+    <div class="bg-white border-b border-[#E5E0D8] text-xs text-gray-600">
+        <div class="max-w-[1140px] mx-auto px-4 min-h-[38px] py-1 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+                <span class="text-[#DA291C] font-bold">🎓 Sinh viên giảm 25% &bull; Thành viên VIP giảm 35% mọi suất chiếu</span>
+            </div>
+
+            <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
+                <div id="topAuthArea" class="flex items-center gap-2.5"></div>
+                <span class="text-gray-300">|</span>
+                <button id="internalPortalBtn" onclick="openInternalLoginModal()"
+                        class="px-2.5 py-1 rounded bg-[#231F20] hover:bg-[#DA291C] text-white font-bold text-[11px] tracking-wide transition flex items-center gap-1.5">
+                    <span>🔐 CỔNG NỘI BỘ (NV / QUẢN LÝ)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. BRAND LOGO HEADER (Logo CineStudent chuẩn theo mẫu) -->
+    <header class="bg-[#0F131E] py-4 border-b-2 border-[#F59E0B]">
+        <div class="max-w-[1140px] mx-auto px-4 flex flex-col items-center justify-center">
+            <a href="#" onclick="switchMainView('movies'); return false;" class="group flex flex-col items-center">
+                <svg class="w-[240px] sm:w-[270px] h-auto drop-shadow-lg group-hover:scale-[1.02] transition" viewBox="0 0 360 155" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="goldSwoosh" x1="40" y1="60" x2="310" y2="95" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#EA580C"/>
+                            <stop offset="50%" stop-color="#F59E0B"/>
+                            <stop offset="100%" stop-color="#FDE047"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Film Reel Right -->
+                    <circle cx="235" cy="48" r="24" fill="#CBD5E1" stroke="#1E293B" stroke-width="2"/>
+                    <circle cx="235" cy="48" r="5" fill="#0F131E"/>
+                    <circle cx="235" cy="35" r="4.5" fill="#0F131E"/>
+                    <circle cx="247" cy="44" r="4.5" fill="#0F131E"/>
+                    <circle cx="243" cy="58" r="4.5" fill="#0F131E"/>
+                    <circle cx="227" cy="58" r="4.5" fill="#0F131E"/>
+                    <circle cx="223" cy="44" r="4.5" fill="#0F131E"/>
+                    <!-- Clapperboard Top -->
+                    <g transform="rotate(-14 130 32)">
+                        <rect x="115" y="18" width="96" height="13" rx="2" fill="#FFFFFF" stroke="#0F131E" stroke-width="2"/>
+                        <path d="M126 18L134 31H145L137 18H126ZM152 18L160 31H171L163 18H152ZM178 18L186 31H197L189 18H178Z" fill="#0F131E"/>
+                    </g>
+                    <!-- Clapperboard Body -->
+                    <rect x="118" y="34" width="96" height="54" rx="5" fill="#1E293B" stroke="#FFFFFF" stroke-width="2"/>
+                    <rect x="118" y="34" width="96" height="11" fill="#FFFFFF"/>
+                    <path d="M128 34L135 45H145L138 34H128ZM153 34L160 45H170L163 34H153ZM178 34L185 45H195L188 34H178Z" fill="#0F131E"/>
+                    <!-- Play Triangle -->
+                    <polygon points="159,54 159,76 179,65" fill="#FFFFFF"/>
+                    <!-- Orange Film Strip Swoosh -->
+                    <path d="M88 55 C72 86, 155 106, 235 84 C282 70, 290 36, 255 24 C280 38, 268 64, 224 75 C154 93, 94 76, 102 52 Z" fill="url(#goldSwoosh)"/>
+                    <!-- Sparkles -->
+                    <path d="M84 44 L86 49 L91 51 L86 53 L84 58 L82 53 L77 51 L82 49 Z" fill="#FDE047"/>
+                    <path d="M294 60 L296 64 L300 66 L296 68 L294 72 L292 68 L288 66 L292 64 Z" fill="#F59E0B"/>
+                    <!-- Text: CineStudent -->
+                    <text x="180" y="128" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-style="italic" font-size="40" letter-spacing="-1">
+                        <tspan fill="#FFFFFF">Cine</tspan><tspan fill="#F59E0B">Student</tspan>
+                    </text>
+                    <!-- Play accent above i -->
+                    <polygon points="103,95 103,103 111,99" fill="#F59E0B"/>
+                    <!-- Tagline -->
+                    <line x1="65" y1="144" x2="105" y2="144" stroke="#94A3B8" stroke-width="1.2"/>
+                    <text x="180" y="148" text-anchor="middle" fill="#E2E8F0" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="10.5" letter-spacing="3.5">
+                        WATCH &bull; DISCOVER &bull; ENJOY
+                    </text>
+                    <line x1="255" y1="144" x2="295" y2="144" stroke="#94A3B8" stroke-width="1.2"/>
+                </svg>
+            </a>
+        </div>
+    </header>
+
+    <!-- 3. STICKY NAVIGATION BAR -->
+    <nav class="bg-white border-b-2 border-[#DA291C] sticky top-0 z-40 shadow-sm">
+        <div class="max-w-[1140px] mx-auto px-4 flex flex-wrap items-center justify-between min-h-[52px] gap-2">
+            <ul id="mainNavMenu" class="flex items-center gap-1 sm:gap-4 text-xs sm:text-sm font-extrabold tracking-wide text-[#231F20] flex-wrap"></ul>
+
+            <div class="relative w-full sm:w-56 my-1.5 sm:my-0">
+                <input type="text" id="movieSearchInput" oninput="renderMovieGrid()"
+                       placeholder="Tìm tên phim, thể loại..."
+                       class="w-full pl-3.5 pr-8 py-1.5 text-xs bg-[#F9F6F0] border border-[#E5E0D8] rounded-full focus:outline-none focus:border-[#DA291C] transition">
+                <svg class="w-4 h-4 text-gray-500 absolute right-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1">
+        <!-- VIEW 1: MOVIE LIST -->
+        <div id="view-movies">
+            <section class="relative bg-[#181516] overflow-hidden border-b border-[#E5E0D8]">
+                <div id="heroSlides" class="relative max-w-[1280px] mx-auto h-[230px] sm:h-[340px] md:h-[390px]"></div>
+                <button onclick="prevSlide()" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-[#DA291C] text-white flex items-center justify-center transition">&#10094;</button>
+                <button onclick="nextSlide()" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/50 hover:bg-[#DA291C] text-white flex items-center justify-center transition">&#10095;</button>
+                <div id="heroDots" class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2"></div>
+            </section>
+
+            <section class="max-w-[1140px] mx-auto px-4 py-8 sm:py-10">
+                <div class="flex flex-col md:flex-row md:items-center justify-between border-b-2 border-[#231F20] pb-3 mb-7 gap-3">
+                    <div class="flex items-center gap-5">
+                        <button id="tab-showing" onclick="setMovieTab('showing')"
+                                class="text-base sm:text-xl font-black tracking-tight text-[#DA291C] border-b-4 border-[#DA291C] pb-2 -mb-[14px] transition">
+                            PHIM ĐANG CHIẾU
+                        </button>
+                        <span class="text-gray-300 text-xl">|</span>
+                        <button id="tab-ended" onclick="setMovieTab('ended')"
+                                class="text-base sm:text-xl font-bold tracking-tight text-gray-500 hover:text-[#231F20] border-b-4 border-transparent pb-2 -mb-[14px] transition">
+                            PHIM NGỪNG CHIẾU
+                        </button>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                        <span class="font-bold text-gray-600">Độ tuổi:</span>
+                        <select id="ageFilterSelect" onchange="renderMovieGrid()"
+                                class="px-2.5 py-1 bg-white border border-[#E5E0D8] rounded font-bold text-[#231F20] focus:outline-none focus:border-[#DA291C]">
+                            <option value="ALL">Tất cả độ tuổi</option>
+                            <option value="P">P - Mọi lứa tuổi</option>
+                            <option value="T13">T13 - Từ 13 tuổi</option>
+                            <option value="T16">T16 - Từ 16 tuổi</option>
+                            <option value="T18">T18 - Từ 18 tuổi (Yêu cầu CCCD)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="movieGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+            </section>
+        </div>
+
+        <!-- VIEW 2: RẠP CHIẾU PHIM -->
+        <div id="view-cinemas" class="hidden max-w-[1140px] mx-auto px-4 py-10">
+            <div class="border-b-2 border-[#231F20] pb-3 mb-6">
+                <h2 class="text-2xl font-black text-[#231F20] uppercase">HỆ THỐNG CỤM RẠP CINESTUDENT</h2>
+                <p class="text-sm text-gray-600 mt-1">Không gian điện ảnh hiện đại ngay cạnh các trường đại học lớn</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-xl border border-[#E5E0D8] p-6 shadow-sm space-y-3">
+                    <span class="px-2.5 py-1 bg-[#DA291C] text-white text-[11px] font-black rounded">CƠ SỞ 01</span>
+                    <h3 class="text-lg font-black text-[#231F20]">CineStudent Hà Đông (ĐH Phenikaa)</h3>
+                    <p class="text-xs text-gray-600">Tầng 4, TTTM The Terra An Hưng, Đường Tố Hữu, Q. Hà Đông, Hà Nội.</p>
+                    <p class="text-xs font-semibold text-emerald-700">Ghế thường 80k &bull; VIP 120k &bull; Ghế đôi 250k</p>
+                    <button onclick="switchMainView('movies')" class="w-full py-2.5 bg-[#231F20] hover:bg-[#DA291C] text-white text-xs font-extrabold rounded uppercase transition">Xem lịch chiếu</button>
+                </div>
+                <div class="bg-white rounded-xl border border-[#E5E0D8] p-6 shadow-sm space-y-3">
+                    <span class="px-2.5 py-1 bg-[#DA291C] text-white text-[11px] font-black rounded">CƠ SỞ 02</span>
+                    <h3 class="text-lg font-black text-[#231F20]">CineStudent Cầu Giấy (ĐH Quốc Gia)</h3>
+                    <p class="text-xs text-gray-600">Tầng 5, Discovery Complex, 302 Cầu Giấy, Q. Cầu Giấy, Hà Nội.</p>
+                    <p class="text-xs font-semibold text-emerald-700">Màn hình cong Superplex &bull; Giảm 25% Sinh viên</p>
+                    <button onclick="switchMainView('movies')" class="w-full py-2.5 bg-[#231F20] hover:bg-[#DA291C] text-white text-xs font-extrabold rounded uppercase transition">Xem lịch chiếu</button>
+                </div>
+                <div class="bg-white rounded-xl border border-[#E5E0D8] p-6 shadow-sm space-y-3">
+                    <span class="px-2.5 py-1 bg-[#DA291C] text-white text-[11px] font-black rounded">CƠ SỞ 03</span>
+                    <h3 class="text-lg font-black text-[#231F20]">CineStudent Thanh Xuân (ĐH KHTN)</h3>
+                    <p class="text-xs text-gray-600">Tầng B2, Vincom Mega Mall Royal City, 72A Nguyễn Trãi, Hà Nội.</p>
+                    <p class="text-xs font-semibold text-emerald-700">Phòng chiếu Sweetbox &bull; Giảm 35% Thành viên VIP</p>
+                    <button onclick="switchMainView('movies')" class="w-full py-2.5 bg-[#231F20] hover:bg-[#DA291C] text-white text-xs font-extrabold rounded uppercase transition">Xem lịch chiếu</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 3: MUA GÓI VIP & XÁC THỰC THẺ SINH VIÊN (TRANG RIÊNG) -->
+        <div id="view-membership" class="hidden max-w-[1140px] mx-auto px-4 py-10">
+            <div class="border-b-2 border-[#231F20] pb-3 mb-6 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h2 class="text-2xl font-black text-[#231F20] uppercase">NÂNG CẤP THÀNH VIÊN VIP &amp; XÁC THỰC SINH VIÊN</h2>
+                    <p class="text-sm text-gray-600 mt-1">Tài khoản đăng ký mới mặc định là Khách thường. Kích hoạt gói ưu đãi tại đây để giảm giá tự động!</p>
+                </div>
+                <div id="currentTierBadge" class="px-3 py-1.5 bg-amber-100 text-amber-900 rounded-lg font-extrabold text-xs">
+                    Hạng hiện tại: Khách thường
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Card 1: Mua Gói VIP (-35%) -->
+                <div class="bg-white rounded-xl border-2 border-[#F59E0B] p-6 shadow-md flex flex-col justify-between gap-5">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 bg-amber-100 text-amber-900 text-xs font-black rounded-full">👑 THẺ THÀNH VIÊN VIP</span>
+                            <span class="text-2xl font-black text-[#DA291C]">99.000đ <span class="text-xs font-normal text-gray-500">/ năm</span></span>
+                        </div>
+                        <h3 class="text-xl font-black text-[#231F20]">GÓI THÀNH VIÊN VIP CINESTUDENT (-35%)</h3>
+                        <ul class="text-xs text-gray-600 space-y-1.5 list-disc pl-4 leading-relaxed">
+                            <li>Giảm trực tiếp <strong>35%</strong> tổng hóa đơn mọi loại ghế (Thường còn <strong>52.000đ</strong>, VIP còn <strong>78.000đ</strong>, Ghế đôi còn <strong>162.500đ</strong>).</li>
+                            <li>Không giới hạn số lượng vé đặt trong suốt 365 ngày.</li>
+                            <li>Thanh toán nhanh qua mã QR Vietcombank hoặc Ví MoMo.</li>
+                        </ul>
+                        <div class="pt-2 text-xs">
+                            <label class="block font-bold text-gray-700 mb-1">Chọn cổng thanh toán quét QR *</label>
+                            <select id="vipPayMethod" class="w-full px-3 py-2.5 border border-[#E5E0D8] rounded bg-[#F9F6F0] font-bold">
+                                <option value="BANK">🏦 Chuyển khoản VietQR (Vietcombank)</option>
+                                <option value="EWALLET">📱 Ví điện tử MoMo</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button onclick="buyVipMembership()" class="w-full py-3.5 bg-[#231F20] hover:bg-[#F59E0B] hover:text-black text-white font-black text-xs rounded-lg uppercase tracking-wider transition shadow">
+                        👑 MUA GÓI VIP NGAY (99.000đ)
+                    </button>
+                </div>
+
+                <!-- Card 2: Xác thực Sinh viên (-25%) -->
+                <div class="bg-white rounded-xl border-2 border-[#DA291C] p-6 shadow-md flex flex-col justify-between gap-5">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 bg-red-100 text-[#DA291C] text-xs font-black rounded-full">🎓 ĐẶC QUYỀN SINH VIÊN</span>
+                            <span class="text-xl font-black text-emerald-700">MIỄN PHÍ XÁC THỰC</span>
+                        </div>
+                        <h3 class="text-xl font-black text-[#231F20]">XÁC NHẬN THẺ SINH VIÊN (-25%)</h3>
+                        <p class="text-xs text-gray-600 leading-relaxed">
+                            Giảm ngay <strong>25%</strong> giá vé (Thường còn <strong>60.000đ</strong>, VIP còn <strong>90.000đ</strong>, Ghế đôi còn <strong>187.500đ</strong>). Vui lòng nhập đầy đủ 2 thông tin bên dưới:
+                        </p>
+                        <div class="space-y-2.5 text-xs pt-1">
+                            <div>
+                                <label class="block font-bold text-gray-700 mb-1">1. Tên trường Đại học / Cao đẳng *</label>
+                                <input type="text" id="verifySchoolName" placeholder="VD: Đại học Phenikaa / ĐH Bách Khoa Hà Nội"
+                                       class="w-full px-3 py-2 border border-[#E5E0D8] rounded focus:outline-none focus:border-[#DA291C]">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-gray-700 mb-1">2. Mã số sinh viên (MSSV) *</label>
+                                <input type="text" id="verifyStudentId" placeholder="VD: 22010456"
+                                       class="w-full px-3 py-2 border border-[#E5E0D8] rounded focus:outline-none focus:border-[#DA291C]">
+                            </div>
+                        </div>
+                    </div>
+                    <button onclick="verifyStudentMembership()" class="w-full py-3.5 bg-[#DA291C] hover:bg-[#B51E13] text-white font-black text-xs rounded-lg uppercase tracking-wider transition shadow">
+                        🎓 XÁC THỰC THẺ SINH VIÊN NGAY
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 4: LỊCH SỬ ĐẶT VÉ -->
+        <div id="view-tickets" class="hidden max-w-[1140px] mx-auto px-4 py-10">
+            <div class="flex flex-wrap items-center justify-between border-b-2 border-[#231F20] pb-3 mb-6 gap-3">
+                <div>
+                    <h2 class="text-2xl font-black text-[#231F20] uppercase">LỊCH SỬ VÉ ĐÃ ĐẶT CỦA TÔI</h2>
+                    <p id="ticketHistorySubtitle" class="text-sm text-gray-600 mt-1">Bấm nút "Xuất trình vé điện tử" để mở mã QR vào rạp</p>
+                </div>
+                <button onclick="openLatestETicket()" class="px-4 py-2.5 bg-[#DA291C] hover:bg-[#B51E13] text-white text-xs font-black rounded-lg shadow uppercase transition">
+                    🎫 XUẤT TRÌNH VÉ ĐIỆN TỬ MỚI NHẤT
+                </button>
+            </div>
+            <div id="ticketHistoryContainer" class="bg-white rounded-lg border border-[#E5E0D8] shadow-sm overflow-x-auto"></div>
+        </div>
+
+        <!-- VIEW 5: STAFF POS WORKSPACE -->
+        <div id="view-pos" class="hidden max-w-[1140px] mx-auto px-4 py-8">
+            <div class="bg-[#231F20] text-white rounded-xl p-5 mb-6 border-l-8 border-[#DA291C] flex flex-wrap items-center justify-between gap-4 shadow-md">
+                <div>
+                    <span class="px-2.5 py-0.5 bg-[#DA291C] text-[11px] font-black rounded uppercase tracking-wider">STAFF POS WORKSPACE</span>
+                    <h2 class="text-xl sm:text-2xl font-black mt-1">QUẦY BÁN VÉ, THANH TOÁN &amp; KIỂM SOÁT VÉ (CHECK-IN)</h2>
+                    <p id="posStaffInfo" class="text-xs text-gray-300 mt-1">Nhân viên trực quầy: --</p>
+                </div>
+                <button onclick="openQuickBookingModal()" class="px-4 py-2.5 bg-[#DA291C] hover:bg-[#B51E13] text-white font-extrabold text-xs rounded-lg shadow transition uppercase">
+                    + BÁN VÉ TẠI QUẦY (POS)
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                <div class="bg-white p-4 rounded-lg border border-[#E5E0D8] shadow-sm">
+                    <div class="text-xs font-bold text-gray-500 uppercase">Tổng số vé đã phát hành</div>
+                    <div id="posStatTotalTickets" class="text-2xl font-black text-[#231F20] mt-1">0 vé</div>
+                </div>
+                <div class="bg-white p-4 rounded-lg border border-[#E5E0D8] shadow-sm">
+                    <div class="text-xs font-bold text-gray-500 uppercase">Vé đã thanh toán</div>
+                    <div id="posStatPaid" class="text-2xl font-black text-emerald-700 mt-1">0 vé</div>
+                </div>
+                <div class="bg-white p-4 rounded-lg border border-[#E5E0D8] shadow-sm">
+                    <div class="text-xs font-bold text-gray-500 uppercase">Vé đã in &amp; Check-in</div>
+                    <div id="posStatCheckedIn" class="text-2xl font-black text-blue-700 mt-1">0 vé</div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-[#E5E0D8] shadow-sm overflow-hidden">
+                <div class="p-4 sm:p-5 border-b border-[#E5E0D8] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#F9F6F0]">
+                    <div>
+                        <h3 class="font-black text-base text-[#231F20] uppercase">KIỂM SOÁT VÉ &amp; IN VÉ TẠI QUẦY</h3>
+                        <p class="text-xs text-gray-600">Tra cứu theo Mã vé hoặc Số điện thoại khách hàng để xác nhận Check-in</p>
+                    </div>
+                    <input type="text" id="posSearchInput" oninput="renderPosWorkspace()"
+                           placeholder="Nhập mã vé hoặc SĐT khách..."
+                           class="w-full sm:w-64 px-3.5 py-2 text-xs bg-white border border-[#E5E0D8] rounded-lg focus:outline-none focus:border-[#DA291C]">
+                </div>
+                <div id="posTicketTableContainer" class="overflow-x-auto"></div>
+            </div>
+        </div>
+
+        <!-- VIEW 6: ADMIN DASHBOARD -->
+        <div id="view-admin" class="hidden max-w-[1140px] mx-auto px-4 py-8">
+            <div class="bg-[#231F20] text-white rounded-xl p-5 mb-6 border-l-8 border-[#F59E0B] flex flex-wrap items-center justify-between gap-4 shadow-md">
+                <div>
+                    <span class="px-2.5 py-0.5 bg-[#F59E0B] text-black text-[11px] font-black rounded uppercase tracking-wider">ADMIN MANAGEMENT PORTAL</span>
+                    <h2 class="text-xl sm:text-2xl font-black mt-1">QUẢN TRỊ PHIM, SUẤT CHIẾU, VÉ &amp; DOANH THU</h2>
+                    <p id="adminInfoBanner" class="text-xs text-gray-300 mt-1">Quản trị viên: -- (Mọi thay đổi tự động lưu bền vững)</p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="openQuickBookingModal()" class="px-3.5 py-2 bg-[#DA291C] hover:bg-[#B51E13] text-white text-xs font-extrabold rounded-lg uppercase transition">
+                        + Xuất Vé Mới
+                    </button>
+                    <button onclick="adminResetSystem()" class="px-3.5 py-2 bg-white/10 hover:bg-white/20 text-white text-xs font-bold rounded-lg transition">
+                        Reset mặc định
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <div class="bg-white p-4 rounded-lg border border-[#E5E0D8] shadow-sm">
+                    <div class="text-xs font-bold text-gray-500 uppercase">Tổng Doanh Thu</div>
+                    <div id="adminKpiRevenue" class="text-xl sm:text-2xl font-black text-[#DA291C] mt-1">0 đ</div>
+                </div>
+                <div class="bg-white p-4 rounded-lg border border-[#E5E0D8] shadow-sm">
+                    <div class="text-xs font-bold text-gray-500 uppercase">Tổng Vé Đã Bán</div>
+                    <div id="adminKpiTickets" class="text-xl sm:text-2xl font-black text-[#231F20] mt-1">0 vé</div>
+                </div>
+                <div class="bg-white p-4 rounded-lg border border-[#E5E0D8] shadow-sm">
+                    <div class="text-xs font-bold text-gray-500 uppercase">Phim Đang Chiếu</div>
+                    <div id="adminKpiMovies" class="text-xl sm:text-2xl font-black text-emerald-700 mt-1">0 phim</div>
+                </div>
+                <div class="bg-white p-4 rounded-lg border border-[#E5E0D8] shadow-sm">
+                    <div class="text-xs font-bold text-gray-500 uppercase">Tổng Suất Chiếu</div>
+                    <div id="adminKpiShowtimes" class="text-xl sm:text-2xl font-black text-amber-600 mt-1">0 suất</div>
+                </div>
+            </div>
+
+            <div class="flex gap-2 border-b-2 border-[#231F20] mb-6 overflow-x-auto">
+                <button id="adminTab-movies" onclick="switchAdminTab('movies')"
+                        class="px-4 py-2.5 font-extrabold text-xs sm:text-sm bg-[#231F20] text-white rounded-t-lg uppercase">
+                    1. Quản Lý Phim
+                </button>
+                <button id="adminTab-showtimes" onclick="switchAdminTab('showtimes')"
+                        class="px-4 py-2.5 font-extrabold text-xs sm:text-sm bg-white text-gray-600 hover:text-[#231F20] rounded-t-lg border border-b-0 border-[#E5E0D8] uppercase">
+                    2. Phòng &amp; Suất Chiếu
+                </button>
+                <button id="adminTab-transactions" onclick="switchAdminTab('transactions')"
+                        class="px-4 py-2.5 font-extrabold text-xs sm:text-sm bg-white text-gray-600 hover:text-[#231F20] rounded-t-lg border border-b-0 border-[#E5E0D8] uppercase">
+                    3. Quản Lý Vé (Thêm / Xóa Vé)
+                </button>
+            </div>
+
+            <!-- Admin Tab 1: Quản Lý Phim (Upload ảnh từ file máy tính) -->
+            <div id="adminPanel-movies" class="space-y-6">
+                <div class="bg-white p-5 rounded-xl border border-[#E5E0D8] shadow-sm">
+                    <h3 class="font-black text-sm text-[#231F20] uppercase mb-4 flex items-center gap-2">
+                        <span class="w-2 h-5 bg-[#DA291C] inline-block rounded"></span>
+                        Thêm Phim Mới (Tải Ảnh Poster Trực Tiếp Từ Máy)
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 text-xs">
+                        <div class="lg:col-span-2">
+                            <label class="block font-bold mb-1">Tên phim *</label>
+                            <input type="text" id="admTitle" placeholder="VD: CONAN: NGÔI SAO 5 CÁNH"
+                                   class="w-full px-3 py-2 border border-[#E5E0D8] rounded focus:outline-none focus:border-[#DA291C]">
+                        </div>
+                        <div>
+                            <label class="block font-bold mb-1">Thể loại *</label>
+                            <input type="text" id="admGenre" placeholder="Hoạt hình, Trinh thám"
+                                   class="w-full px-3 py-2 border border-[#E5E0D8] rounded focus:outline-none focus:border-[#DA291C]">
+                        </div>
+                        <div>
+                            <label class="block font-bold mb-1">Thời lượng (phút)</label>
+                            <input type="number" id="admDuration" value="120" min="30"
+                                   class="w-full px-3 py-2 border border-[#E5E0D8] rounded focus:outline-none focus:border-[#DA291C]">
+                        </div>
+                        <div>
+                            <label class="block font-bold mb-1">Độ tuổi</label>
+                            <select id="admAge" class="w-full px-3 py-2 border border-[#E5E0D8] rounded bg-white font-bold">
+                                <option value="P">P (Mọi lứa tuổi)</option>
+                                <option value="T13">T13 (13+)</option>
+                                <option value="T16">T16 (16+)</option>
+                                <option value="T18">T18 (18+ CCCD)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-bold mb-1">Trạng thái</label>
+                            <select id="admShowing" class="w-full px-3 py-2 border border-[#E5E0D8] rounded bg-white font-bold">
+                                <option value="true">Đang chiếu</option>
+                                <option value="false">Ngừng chiếu</option>
+                            </select>
+                        </div>
+                        <div class="lg:col-span-2">
+                            <label class="block font-bold mb-1">Đạo diễn</label>
+                            <input type="text" id="admDirector" placeholder="VD: Gosho Aoyama / Lý Hải"
+                                   class="w-full px-3 py-2 border border-[#E5E0D8] rounded focus:outline-none focus:border-[#DA291C]">
+                        </div>
+                        <div class="sm:col-span-2 lg:col-span-4">
+                            <label class="block font-bold mb-1">Thông tin phim (Tóm tắt nội dung) *</label>
+                            <input type="text" id="admSynopsis" placeholder="Nhập nội dung tóm tắt hoặc thông tin giới thiệu phim..."
+                                   class="w-full px-3 py-2 border border-[#E5E0D8] rounded focus:outline-none focus:border-[#DA291C]">
+                        </div>
+                        <div class="sm:col-span-2 lg:col-span-5 flex flex-wrap items-center gap-4 pt-1">
+                            <div class="flex-1 min-w-[220px]">
+                                <label class="block font-bold mb-1">Chọn file ảnh Poster từ máy tính *</label>
+                                <input type="file" id="admPosterFile" accept="image/*" onchange="previewPosterUpload(event)"
+                                       class="w-full text-xs file:mr-3 file:py-2 file:px-4 file:rounded file:border-0 file:font-bold file:bg-[#231F20] file:text-white hover:file:bg-[#DA291C] cursor-pointer">
+                            </div>
+                            <img id="admPosterPreview" src="https://placehold.co/80x110/231F20/FFFFFF?text=POSTER" alt="Preview"
+                                 class="w-14 h-20 object-cover rounded border border-[#E5E0D8] shadow-sm">
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="adminAddMovie()"
+                                    class="w-full py-2.5 bg-[#DA291C] hover:bg-[#B51E13] text-white font-extrabold rounded uppercase transition">
+                                + Thêm Phim
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="adminMovieTableContainer" class="bg-white rounded-xl border border-[#E5E0D8] shadow-sm overflow-x-auto"></div>
+            </div>
+
+            <!-- Admin Tab 2: Quản Lý Phòng & Suất Chiếu -->
+            <div id="adminPanel-showtimes" class="hidden space-y-6">
+                <div class="bg-white p-5 rounded-xl border border-[#E5E0D8] shadow-sm">
+                    <h3 class="font-black text-sm text-[#231F20] uppercase mb-4 flex items-center gap-2">
+                        <span class="w-2 h-5 bg-[#F59E0B] inline-block rounded"></span>
+                        Tạo Suất Chiếu Mới
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 text-xs">
+                        <div class="lg:col-span-2">
+                            <label class="block font-bold mb-1">Chọn phim *</label>
+                            <select id="admStMovie" class="w-full px-3 py-2 border border-[#E5E0D8] rounded bg-white font-bold"></select>
+                        </div>
+                        <div>
+                            <label class="block font-bold mb-1">Cụm rạp</label>
+                            <select id="admStCinema" class="w-full px-3 py-2 border border-[#E5E0D8] rounded bg-white">
+                                <option value="CineStudent Hà Đông (ĐH Phenikaa)">CineStudent Hà Đông</option>
+                                <option value="CineStudent Cầu Giấy (ĐH Quốc Gia)">CineStudent Cầu Giấy</option>
+                                <option value="CineStudent Thanh Xuân (ĐH KHTN)">CineStudent Thanh Xuân</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-bold mb-1">Phòng chiếu</label>
+                            <select id="admStRoom" class="w-full px-3 py-2 border border-[#E5E0D8] rounded bg-white">
+                                <option value="Cinema 01">Cinema 01</option>
+                                <option value="Superplex 02">Superplex 02</option>
+                                <option value="Sweetbox 03">Sweetbox 03</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-bold mb-1">Giờ bắt đầu</label>
+                            <input type="text" id="admStStart" value="22:15" class="w-full px-3 py-2 border border-[#E5E0D8] rounded">
+                        </div>
+                        <div>
+                            <label class="block font-bold mb-1">Giờ kết thúc</label>
+                            <input type="text" id="admStEnd" value="00:30" class="w-full px-3 py-2 border border-[#E5E0D8] rounded">
+                        </div>
+                    </div>
+                    <div class="mt-3 flex justify-end">
+                        <button onclick="adminAddShowtime()"
+                                class="px-5 py-2 bg-[#231F20] hover:bg-[#DA291C] text-white font-extrabold text-xs rounded uppercase transition">
+                            + Phát Hành Suất Chiếu
+                        </button>
+                    </div>
+                </div>
+                <div id="adminShowtimeTableContainer" class="bg-white rounded-xl border border-[#E5E0D8] shadow-sm overflow-x-auto"></div>
+            </div>
+
+            <!-- Admin Tab 3: Toàn Bộ Giao Dịch & Thêm/Xóa Vé -->
+            <div id="adminPanel-transactions" class="hidden space-y-4">
+                <div class="bg-white p-4 rounded-xl border border-[#E5E0D8] shadow-sm flex flex-wrap items-center justify-between gap-3">
+                    <div class="text-xs text-gray-600">
+                        Quản lý toàn bộ vé đã đặt. Khi <strong>Thêm vé</strong> hoặc <strong>Xóa vé</strong>, ghế sẽ tự động cập nhật và lưu vĩnh viễn vào File I/O &amp; SQL.
+                    </div>
+                    <button onclick="openQuickBookingModal()" class="px-4 py-2 bg-[#DA291C] hover:bg-[#B51E13] text-white font-extrabold text-xs rounded uppercase transition">
+                        + Thêm / Đặt Vé Mới
+                    </button>
+                </div>
+                <div id="adminTransactionsContainer" class="bg-white rounded-xl border border-[#E5E0D8] shadow-sm overflow-x-auto"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#0F131E] text-gray-400 text-xs mt-12 border-t-4 border-[#DA291C]">
+        <div class="max-w-[1140px] mx-auto px-4 py-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div>
+                <div class="font-black text-xl tracking-tight mb-2">
+                    <span class="text-white">Cine</span><span class="text-[#F59E0B]">Student</span>
+                </div>
+                <p class="leading-relaxed">Watch &bull; Discover &bull; Enjoy — Hệ thống rạp chiếu phim &amp; đặt vé điện tử ưu đãi Sinh viên &amp; VIP.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-bold uppercase mb-3">Bảng giá &amp; Ưu đãi</h4>
+                <ul class="space-y-1.5">
+                    <li>Ghế Thường: 80.000đ &bull; Ghế VIP: 120.000đ &bull; Ghế Đôi: 250.000đ</li>
+                    <li>Sinh viên (có Tên trường + MSSV): Giảm 25%</li>
+                    <li>Thành viên VIP: Giảm 35% tổng hóa đơn</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-bold uppercase mb-3">Hỗ trợ khách hàng</h4>
+                <p>Hotline: <strong class="text-white">1900 5555 88</strong> (8:00 - 22:00)</p>
+                <p class="mt-1">Email: support@cinestudent.vn</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 1: CHI TIẾT PHIM                                    -->
+    <!-- ========================================================= -->
+    <div id="detailModal" class="fixed inset-0 bg-black/75 z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-xl max-w-2xl w-full overflow-hidden shadow-2xl border border-[#E5E0D8]">
+            <div class="bg-[#231F20] text-white px-6 py-4 flex items-center justify-between">
+                <h3 class="font-extrabold text-base uppercase">THÔNG TIN CHI TIẾT PHIM</h3>
+                <button onclick="closeDetailModal()" class="text-2xl leading-none hover:text-[#DA291C]">&times;</button>
+            </div>
+            <div id="detailModalBody" class="p-6"></div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 2: ĐẶT VÉ & CHỌN GHẾ (THANH TOÁN Ở CỘT PHẢI)        -->
+    <!-- ========================================================= -->
+    <div id="bookingModal" class="fixed inset-0 bg-black/80 z-50 hidden items-start justify-center p-2 sm:p-5 overflow-y-auto">
+        <div class="bg-white rounded-xl max-w-[1060px] w-full overflow-hidden shadow-2xl border border-[#E5E0D8] my-4">
+            <div class="bg-[#231F20] text-white px-5 py-4 flex items-center justify-between border-b-2 border-[#DA291C]">
+                <div class="flex items-center gap-3">
+                    <span id="bookingModeBadge" class="px-2.5 py-1 bg-[#DA291C] text-xs font-black rounded uppercase">ĐẶT VÉ TRỰC TUYẾN</span>
+                    <h3 id="modalMovieTitle" class="font-extrabold text-sm sm:text-lg truncate">TÊN PHIM</h3>
+                </div>
+                <button onclick="closeBookingModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#DA291C] flex items-center justify-center text-xl">&times;</button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                <!-- Cột Trái: Bước 1 & Bước 2 (Sơ đồ ghế 80k / 120k / 250k) -->
+                <div class="lg:col-span-7 p-5 sm:p-6 border-b lg:border-b-0 lg:border-r border-[#E5E0D8]">
+                    <div class="mb-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="w-6 h-6 rounded-full bg-[#DA291C] text-white text-xs font-bold flex items-center justify-center">1</span>
+                            <h4 class="font-extrabold text-sm uppercase">Chọn Cụm Rạp &amp; Suất Chiếu</h4>
+                        </div>
+                        <div id="cinemaSelector" class="flex flex-wrap gap-2 mb-3"></div>
+                        <div id="showtimeSelector" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <div class="flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-full bg-[#DA291C] text-white text-xs font-bold flex items-center justify-center">2</span>
+                                <h4 class="font-extrabold text-sm uppercase">Chọn Ghế Ngồi</h4>
+                            </div>
+                            <span id="roomBadge" class="text-xs font-bold px-2.5 py-1 bg-[#F9F6F0] border border-[#E5E0D8] rounded">Phòng chiếu</span>
+                        </div>
+
+                        <div class="cinema-screen py-2 text-center text-[11px] font-extrabold tracking-[0.35em] text-gray-600 uppercase mb-6">
+                            MÀN HÌNH CHIẾU / SCREEN
+                        </div>
+
+                        <div class="overflow-x-auto pb-2">
+                            <div id="seatMapContainer" class="min-w-[360px] flex flex-col gap-2 items-center"></div>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-[#E5E0D8] flex flex-wrap items-center justify-center gap-3 text-[11px]">
+                            <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded seat-normal inline-block"></span><span>Thường (80k)</span></div>
+                            <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded seat-vip inline-block"></span><span>VIP trung tâm (120k)</span></div>
+                            <div class="flex items-center gap-1.5"><span class="w-7 h-4 rounded seat-couple inline-block"></span><span>Ghế Đôi gộp (250k)</span></div>
+                            <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded seat-selected inline-block"></span><span>Đang chọn</span></div>
+                            <div class="flex items-center gap-1.5"><span class="w-4 h-4 rounded seat-booked inline-block"></span><span>Đã đặt</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cột Phải: Bước 3 (Thông tin, Xác nhận SV/T18 & Toàn bộ Thanh toán) -->
+                <div class="lg:col-span-5 p-5 sm:p-6 bg-[#F9F6F0] flex flex-col justify-between">
+                    <div class="space-y-3 text-xs">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="w-6 h-6 rounded-full bg-[#DA291C] text-white text-xs font-bold flex items-center justify-center">3</span>
+                            <h4 class="font-extrabold text-sm uppercase">Thông Tin &amp; Thanh Toán</h4>
+                        </div>
+
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-1">Họ và tên khách hàng *</label>
+                            <input type="text" id="custName" value="Vũ Đức Trung" class="w-full px-3 py-2 bg-white border border-[#E5E0D8] rounded font-semibold">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div>
+                                <label class="block font-bold text-gray-700 mb-1">Số điện thoại *</label>
+                                <input type="text" id="custPhone" value="0369867688" class="w-full px-3 py-2 bg-white border border-[#E5E0D8] rounded font-semibold">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-gray-700 mb-1">Ghi chú / Email (tùy chọn)</label>
+                                <input type="text" id="custEmail" placeholder="Không bắt buộc" class="w-full px-3 py-2 bg-white border border-[#E5E0D8] rounded font-semibold">
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1">
+                                <label class="font-bold text-gray-700">Hạng thành viên áp dụng</label>
+                                <button type="button" onclick="closeBookingModal();switchMainView('membership')" class="text-[11px] font-bold text-[#DA291C] hover:underline">👑 Mua gói VIP?</button>
+                            </div>
+                            <select id="custType" onchange="onBookingTierChange()" class="w-full px-3 py-2 bg-white border border-[#E5E0D8] rounded font-bold">
+                                <option value="NORMAL">👤 Khách thường (Nguyên giá: 80k / 120k / 250k)</option>
+                                <option value="STUDENT">🎓 Sinh viên (Giảm 25%: 60k / 90k / 187.5k)</option>
+                                <option value="VIP">👑 Thành viên VIP (Giảm 35%: 52k / 78k / 162.5k)</option>
+                            </select>
+                        </div>
+
+                        <!-- Khung xác nhận Sinh viên (2 thông tin: 1. Tên trường, 2. Mã số sinh viên) -->
+                        <div id="studentVerifyBox" class="hidden bg-blue-50 border border-blue-200 rounded-lg p-3 space-y-2">
+                            <div class="font-black text-blue-900">🎓 XÁC NHẬN SINH VIÊN (GIẢM 25%)</div>
+                            <div>
+                                <label class="block font-bold text-blue-900 mb-1">1. Tên trường Đại học / Cao đẳng *</label>
+                                <input type="text" id="bookSchoolName" placeholder="VD: Đại học Phenikaa" class="w-full px-2.5 py-1.5 bg-white border border-blue-200 rounded font-semibold">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-blue-900 mb-1">2. Mã số sinh viên (MSSV) *</label>
+                                <input type="text" id="bookStudentId" placeholder="VD: 22010456" class="w-full px-2.5 py-1.5 bg-white border border-blue-200 rounded font-semibold">
+                            </div>
+                        </div>
+
+                        <!-- Khung xác minh độ tuổi 18+ bằng CCCD (Chỉ hiện khi đặt phim T18) -->
+                        <div id="adultVerifyBox" class="hidden bg-amber-50 border-2 border-amber-400 rounded-lg p-3 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="font-black text-amber-900">🔞 XÁC MINH ĐỘ TUỔI T18 BẰNG CCCD</span>
+                                <span id="calculatedAgeBadge" class="px-2 py-0.5 bg-white border rounded font-bold text-[10px]">Chưa nhập</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block font-bold text-gray-700 mb-1">Ngày sinh trên CCCD *</label>
+                                    <input type="date" id="bookBirthDate" onchange="previewAdultAge()" class="w-full px-2.5 py-1.5 bg-white border border-amber-300 rounded font-semibold">
+                                </div>
+                                <div>
+                                    <label class="block font-bold text-gray-700 mb-1">Số CCCD (12 chữ số) *</label>
+                                    <input type="text" id="bookCccd" maxlength="12" placeholder="001204xxxxxx" class="w-full px-2.5 py-1.5 bg-white border border-amber-300 rounded font-semibold">
+                                </div>
+                            </div>
+                            <label class="flex items-start gap-2 cursor-pointer text-[11px] font-semibold text-gray-700">
+                                <input type="checkbox" id="bookAgeConfirm" class="mt-0.5 accent-[#DA291C]">
+                                <span>Tôi cam kết thông tin CCCD chính xác và đủ 18 tuổi trở lên.</span>
+                            </label>
+                        </div>
+
+                        <!-- Chọn hình thức thanh toán (Chỉ hỗ trợ VietQR & Ví MoMo - Không tiền mặt) -->
+                        <div class="pt-1">
+                            <label class="block font-bold text-gray-700 mb-1.5">Hình thức thanh toán qua mã QR *</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="payMethod" value="BANK" checked onchange="onPayMethodChange()" class="peer sr-only">
+                                    <div class="p-2.5 text-center bg-white border border-[#E5E0D8] rounded font-bold peer-checked:border-[#006837] peer-checked:bg-emerald-50 peer-checked:text-[#006837] transition">
+                                        🏦 VietQR (VCB)
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="payMethod" value="EWALLET" onchange="onPayMethodChange()" class="peer sr-only">
+                                    <div class="p-2.5 text-center bg-white border border-[#E5E0D8] rounded font-bold peer-checked:border-[#A50064] peer-checked:bg-pink-50 peer-checked:text-[#A50064] transition">
+                                        📱 Ví MoMo
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div id="bankQrInlineInfo" class="bg-emerald-50 border border-emerald-200 rounded-lg p-2.5 text-[11px] text-emerald-900">
+                            <strong>Vietcombank:</strong> VU DUC TRUNG &bull; STK: <strong>1046694211</strong>
+                        </div>
+                        <div id="momoQrInlineInfo" class="hidden bg-pink-50 border border-pink-200 rounded-lg p-2.5 text-[11px] text-pink-900">
+                            <strong>Ví MoMo:</strong> VU DUC TRUNG &bull; STK: <strong>PSP2633417600000235</strong>
+                        </div>
+
+                        <!-- Bảng Tóm tắt & Tổng thanh toán -->
+                        <div class="bg-white p-3.5 rounded-lg border border-[#E5E0D8] shadow-sm space-y-1.5 text-xs">
+                            <div class="flex justify-between gap-2">
+                                <span class="text-gray-500">Suất chiếu:</span>
+                                <strong id="sumTime" class="text-right">--</strong>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-gray-500">Ghế đã chọn:</span>
+                                <strong id="sumSeats" class="text-[#DA291C] text-right">Chưa chọn</strong>
+                            </div>
+                            <div class="flex justify-between gap-2">
+                                <span class="text-gray-500">Chính sách:</span>
+                                <span id="sumPolicy" class="font-semibold text-emerald-700 text-right">Giá chuẩn</span>
+                            </div>
+                            <div class="border-t border-dashed border-gray-300 pt-2 mt-1 flex items-center justify-between">
+                                <span class="font-extrabold text-[#231F20]">TỔNG THANH TOÁN:</span>
+                                <span id="sumTotal" class="text-lg font-black text-[#DA291C]">0 đ</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="startQrCheckoutForBooking()" class="mt-4 w-full py-3.5 bg-[#DA291C] hover:bg-[#B51E13] text-white font-black text-xs sm:text-sm rounded-lg shadow-md uppercase transition">
+                        THANH TOÁN &amp; XUẤT VÉ ĐIỆN TỬ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 3: CỔNG QUÉT MÃ QR CÁ NHÂN (VIETCOMBANK & MOMO)     -->
+    <!-- ========================================================= -->
+    <div id="qrPaymentModal" class="fixed inset-0 bg-black/85 z-[80] hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-sm w-full overflow-hidden shadow-2xl border-2 border-gray-200 my-4">
+            <div id="qrCardBank" class="p-5 text-center bg-gradient-to-b from-[#F4F9F0] to-[#E6F4EA]">
+                <div class="flex items-center justify-center gap-1.5 mb-3">
+                    <span class="w-6 h-6 rounded-full bg-[#006837] text-white font-black text-xs flex items-center justify-center">V</span>
+                    <span class="text-xl font-black text-[#006837] tracking-tight">Vietcombank</span>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-md border border-gray-100">
+                    <img id="vcbQrImg" src="" alt="VietQR Vietcombank" class="w-48 h-48 mx-auto rounded-lg">
+                    <div class="flex items-center justify-between px-3 mt-2 text-[11px] font-black">
+                        <span class="text-[#DA291C]">VIETQR</span>
+                        <span class="text-[#005BAA] italic">napas 247</span>
+                    </div>
+                    <div class="border-t border-dashed border-gray-300 my-3"></div>
+                    <div class="font-extrabold text-sm text-gray-800">VU DUC TRUNG</div>
+                    <div class="flex items-center justify-center gap-2 mt-1">
+                        <span class="font-mono font-bold text-sm text-gray-700">1046694211</span>
+                        <button type="button" onclick="copyTextValue('1046694211')" class="px-2 py-0.5 bg-emerald-100 text-emerald-800 rounded text-[10px] font-bold">Copy STK</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="qrCardMomo" class="hidden p-5 text-center bg-gradient-to-b from-[#FDF2F8] to-[#FCE7F3]">
+                <div class="flex items-center justify-center gap-2 mb-3">
+                    <span class="px-2 py-0.5 bg-[#A50064] text-white font-black text-xs rounded">mo mo</span>
+                    <span class="text-[#DA291C] font-black text-xs">VIETQR</span>
+                    <span class="text-[#005BAA] font-black text-xs italic">napas 247</span>
+                </div>
+                <div class="bg-white rounded-2xl p-4 shadow-md border border-pink-100">
+                    <img id="momoQrImg" src="" alt="MoMo QR" class="w-48 h-48 mx-auto rounded-lg">
+                    <div class="mt-3 pt-2.5 border-t border-gray-100 text-left text-xs space-y-1">
+                        <div class="flex justify-between"><span class="text-gray-500">Tên người nhận:</span><strong class="text-gray-900">VU DUC TRUNG</strong></div>
+                        <div class="flex justify-between"><span class="text-gray-500">Ví / Ngân hàng:</span><strong class="text-[#A50064]">MoMo</strong></div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-500">Số tài khoản:</span>
+                            <div class="flex items-center gap-1">
+                                <strong class="font-mono text-[11px]">PSP2633417600000235</strong>
+                                <button type="button" onclick="copyTextValue('PSP2633417600000235')" class="px-1.5 py-0.5 bg-pink-100 text-[#A50064] rounded text-[10px] font-bold">Copy</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-4 bg-white border-t border-gray-100 space-y-2.5 text-center">
+                <div class="flex items-center justify-between text-xs bg-[#F9F6F0] px-3 py-2 rounded-lg">
+                    <span class="text-gray-600 font-semibold">Số tiền cần chuyển:</span>
+                    <strong id="qrAmountDisplay" class="text-base font-black text-[#DA291C]">0 đ</strong>
+                </div>
+                <div class="text-[11px] text-gray-500">Nội dung CK: <strong id="qrMemoDisplay" class="text-gray-800">CINESTUDENT</strong></div>
+                <div class="flex gap-2 pt-1">
+                    <button type="button" onclick="closeQrModal()" class="flex-1 py-2.5 border border-gray-300 rounded-lg text-xs font-bold hover:bg-gray-100">Hủy</button>
+                    <button type="button" id="confirmQrPaidBtn" onclick="finalizeQrPayment()" class="flex-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-black uppercase shadow">
+                        ✅ TÔI ĐÃ CHUYỂN KHOẢN XONG
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 4: THẺ XUẤT TRÌNH VÉ ĐIỆN TỬ (E-TICKET PASS)        -->
+    <!-- ========================================================= -->
+    <div id="eTicketPassModal" class="fixed inset-0 bg-black/85 z-[85] hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-[#F9F6F0] rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border-2 border-[#231F20] my-4">
+            <div class="bg-[#0F131E] text-white px-5 py-4 flex items-center justify-between border-b-2 border-[#F59E0B]">
+                <div>
+                    <span class="text-[10px] font-black tracking-widest text-[#F59E0B] uppercase">DIGITAL BOARDING PASS</span>
+                    <h3 class="font-black text-base uppercase">XUẤT TRÌNH VÉ ĐIỆN TỬ</h3>
+                </div>
+                <button onclick="closeETicketPassModal()" class="text-2xl leading-none text-gray-400 hover:text-white">&times;</button>
+            </div>
+            <div id="eTicketPassBody" class="p-5 text-xs"></div>
+            <div class="p-4 bg-white border-t border-[#E5E0D8] flex gap-2.5">
+                <button onclick="closeETicketPassModal()" class="flex-1 py-2.5 border border-gray-300 font-bold text-xs rounded-lg hover:bg-gray-100">Đóng</button>
+                <button onclick="closeETicketPassModal(); switchMainView('tickets')" class="flex-1 py-2.5 bg-[#231F20] text-white font-bold text-xs rounded-lg hover:bg-black">Danh sách vé của tôi</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 5: ĐĂNG NHẬP & ĐĂNG KÝ KHÁCH HÀNG                   -->
+    <!-- ========================================================= -->
+    <div id="customerAuthModal" class="fixed inset-0 bg-black/80 z-[70] hidden items-center justify-center p-4">
+        <div class="bg-white rounded-xl max-w-md w-full overflow-hidden shadow-2xl border border-[#E5E0D8]">
+            <div class="bg-[#231F20] text-white px-5 py-4 flex items-center justify-between border-b-2 border-[#DA291C]">
+                <h3 class="font-black text-sm uppercase">TÀI KHOẢN KHÁCH HÀNG CINESTUDENT</h3>
+                <button onclick="closeCustomerAuthModal()" class="text-2xl leading-none hover:text-[#DA291C]">&times;</button>
+            </div>
+            <div class="grid grid-cols-2 border-b border-[#E5E0D8] text-xs font-extrabold">
+                <button id="custAuthTab-login" onclick="switchCustomerAuthTab('login')" class="py-3 text-[#DA291C] border-b-2 border-[#DA291C] bg-red-50/40 uppercase">Đăng Nhập</button>
+                <button id="custAuthTab-register" onclick="switchCustomerAuthTab('register')" class="py-3 text-gray-500 border-b-2 border-transparent uppercase">Đăng Ký Mới</button>
+            </div>
+            <div id="custAuthForm-login" class="p-6 space-y-3 text-xs">
+                <div>
+                    <label class="block font-bold mb-1">Tên đăng nhập hoặc SĐT *</label>
+                    <input type="text" id="loginCustUser" placeholder="sv01 hoặc vip01" class="w-full px-3 py-2.5 border rounded">
+                </div>
+                <div>
+                    <label class="block font-bold mb-1">Mật khẩu *</label>
+                    <input type="password" id="loginCustPass" placeholder="••••••" class="w-full px-3 py-2.5 border rounded">
+                </div>
+                <div class="bg-[#F9F6F0] p-3 rounded border space-y-1.5">
+                    <div class="font-bold">⚡ Tài khoản test nhanh:</div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="fillCustomerDemo('sv01','123456')" class="px-2.5 py-1 bg-white border rounded font-semibold">🎓 Sinh viên: <strong>sv01</strong> / 123456</button>
+                        <button type="button" onclick="fillCustomerDemo('vip01','123456')" class="px-2.5 py-1 bg-white border rounded font-semibold">👑 VIP: <strong>vip01</strong> / 123456</button>
+                    </div>
+                </div>
+                <button onclick="handleCustomerLogin()" class="w-full py-3 bg-[#DA291C] text-white font-black rounded uppercase">ĐĂNG NHẬP</button>
+            </div>
+            <div id="custAuthForm-register" class="hidden p-6 space-y-3 text-xs">
+                <div class="bg-blue-50 border border-blue-200 p-2.5 rounded text-blue-900">
+                    💡 Tài khoản mới mặc định là <strong>Khách thường</strong>. Sau khi đăng ký, vào mục <strong>👑 MUA VIP / THẺ SV</strong> để nâng cấp.
+                </div>
+                <div>
+                    <label class="block font-bold mb-1">Họ và tên đầy đủ *</label>
+                    <input type="text" id="regFullName" class="w-full px-3 py-2 border rounded">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block font-bold mb-1">Tên đăng nhập *</label>
+                        <input type="text" id="regUsername" class="w-full px-3 py-2 border rounded">
+                    </div>
+                    <div>
+                        <label class="block font-bold mb-1">Số điện thoại *</label>
+                        <input type="text" id="regPhone" class="w-full px-3 py-2 border rounded">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-bold mb-1">Email (tùy chọn)</label>
+                    <input type="email" id="regEmail" placeholder="example@gmail.com" class="w-full px-3 py-2 border rounded">
+                </div>
+                <div>
+                    <label class="block font-bold mb-1">Mật khẩu *</label>
+                    <input type="password" id="regPassword" class="w-full px-3 py-2 border rounded">
+                </div>
+                <button onclick="handleCustomerRegister()" class="w-full py-3 bg-[#231F20] hover:bg-[#DA291C] text-white font-black rounded uppercase">ĐĂNG KÝ TÀI KHOẢN</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 6: CỔNG ĐĂNG NHẬP NỘI BỘ (STAFF / ADMIN)            -->
+    <!-- ========================================================= -->
+    <div id="internalLoginModal" class="fixed inset-0 bg-black/85 z-[75] hidden items-center justify-center p-4">
+        <div class="bg-[#231F20] text-white rounded-xl max-w-md w-full overflow-hidden shadow-2xl border-2 border-[#F59E0B]">
+            <div class="px-5 py-4 border-b border-gray-700 flex items-center justify-between">
+                <h3 class="font-black text-base uppercase">CỔNG ĐĂNG NHẬP NỘI BỘ</h3>
+                <button onclick="closeInternalLoginModal()" class="text-2xl leading-none text-gray-400 hover:text-white">&times;</button>
+            </div>
+            <div class="p-6 space-y-4 text-xs">
+                <div>
+                    <label class="block font-bold text-gray-300 mb-1">Mã tài khoản *</label>
+                    <input type="text" id="internalUser" placeholder="staff01 hoặc admin" class="w-full px-3 py-2.5 bg-white text-black font-bold rounded">
+                </div>
+                <div>
+                    <label class="block font-bold text-gray-300 mb-1">Mật khẩu *</label>
+                    <input type="password" id="internalPass" placeholder="••••••" class="w-full px-3 py-2.5 bg-white text-black font-bold rounded">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="fillInternalDemo('staff01','123456')" class="p-2 text-left bg-white/10 hover:bg-white/20 rounded border border-gray-600">
+                        <div class="font-black text-amber-400">Nhân viên POS</div>
+                        <div>staff01 / 123456</div>
+                    </button>
+                    <button type="button" onclick="fillInternalDemo('admin','123456')" class="p-2 text-left bg-white/10 hover:bg-white/20 rounded border border-gray-600">
+                        <div class="font-black text-purple-300">Quản trị viên</div>
+                        <div>admin / 123456</div>
+                    </button>
+                </div>
+                <button onclick="handleInternalLogin()" class="w-full py-3 bg-[#DA291C] text-white font-black rounded uppercase">ĐĂNG NHẬP NỘI BỘ</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- MODAL 7: QUẢN LÝ CHỈNH SỬA THÔNG TIN CHI TIẾT PHIM        -->
+    <!-- ========================================================= -->
+    <div id="adminEditMovieModal" class="fixed inset-0 bg-black/85 z-[88] hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-xl max-w-2xl w-full overflow-hidden shadow-2xl border-2 border-[#231F20] my-4">
+            <div class="bg-[#231F20] text-white px-5 py-4 flex items-center justify-between border-b-2 border-[#DA291C]">
+                <div>
+                    <span class="text-[10px] font-black text-[#F59E0B] uppercase tracking-wider">ADMIN MOVIE EDITOR</span>
+                    <h3 class="font-black text-base uppercase">CHỈNH SỬA THÔNG TIN PHIM (<span id="editMovieCodeBadge">MV01</span>)</h3>
+                </div>
+                <button onclick="closeAdminEditMovieModal()" class="text-2xl leading-none hover:text-[#DA291C]">&times;</button>
+            </div>
+            <div class="p-5 bg-[#F9F6F0] space-y-3 text-xs">
+                <input type="hidden" id="editMovieId">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                    <!-- Cột ảnh Poster -->
+                    <div class="sm:col-span-4 flex flex-col items-center gap-2 bg-white p-3 rounded-lg border border-[#E5E0D8]">
+                        <img id="editMoviePosterPreview" src="" alt="Poster" class="w-32 h-48 object-cover rounded shadow">
+                        <label class="w-full text-center px-2 py-1.5 bg-[#231F20] hover:bg-[#DA291C] text-white font-bold rounded cursor-pointer transition">
+                            📁 Đổi ảnh từ file
+                            <input type="file" id="editMoviePosterFile" accept="image/*" onchange="previewEditPosterUpload(event)" class="hidden">
+                        </label>
+                    </div>
+
+                    <!-- Cột thông tin phim -->
+                    <div class="sm:col-span-8 space-y-2.5">
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-1">Tên phim *</label>
+                            <input type="text" id="editMovieTitle" class="w-full px-3 py-2 bg-white border border-[#E5E0D8] rounded font-bold focus:outline-none focus:border-[#DA291C]">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block font-bold text-gray-700 mb-1">Thể loại *</label>
+                                <input type="text" id="editMovieGenre" class="w-full px-3 py-2 bg-white border border-[#E5E0D8] rounded font-semibold">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-gray-700 mb-1">Thời lượng (phút) *</label>
+                                <input type="number" id="editMovieDuration" min="30" class="w-full px-3 py-2 bg-white border border-[#E5E0D8] rounded font-semibold">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block font-bold text-gray-700 mb-1">Nhãn độ tuổi</label>
+                                <select id="editMovieAge" class="w-full px-3 py-2 bg-white border border-[#E5E0D8] rounded font-bold">
+                                    <option value="P">P (Mọi lứa tuổi)</option>
+                                    <option value="T13">T13 (13+)</option>
+                                    <option value="T16">T16 (16+)</option>
+                                    <option value="T18">T18 (18+ CCCD)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-bold text-gray-700 mb-1">Trạng thái chiếu</label>
+                                <select id="editMovieShowing" class="w-full px-3 py-2 bg-white border border-[#E5E0D8] rounded font-bold">
+                                    <option value="true">Đang chiếu</option>
+                                    <option value="false">Ngừng chiếu</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block font-bold text-gray-700 mb-1">Đạo diễn</label>
+                                <input type="text" id="editMovieDirector" class="w-full px-3 py-2 bg-white border border-[#E5E0D8] rounded font-semibold">
+                            </div>
+                            <div>
+                                <label class="block font-bold text-gray-700 mb-1">Diễn viên chính</label>
+                                <input type="text" id="editMovieCast" class="w-full px-3 py-2 bg-white border border-[#E5E0D8] rounded font-semibold">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-gray-700 mb-1">Thông tin phim (Mô tả nội dung hiển thị cho khách) *</label>
+                            <textarea id="editMovieSynopsis" rows="3" class="w-full px-3 py-2 bg-white border border-[#E5E0D8] rounded font-medium focus:outline-none focus:border-[#DA291C]"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2.5 pt-2 border-t border-[#E5E0D8]">
+                    <button type="button" onclick="closeAdminEditMovieModal()" class="px-4 py-2.5 bg-white border border-gray-300 font-bold rounded-lg hover:bg-gray-100">
+                        Hủy
+                    </button>
+                    <button type="button" onclick="adminSaveEditedMovie()" class="px-5 py-2.5 bg-[#DA291C] hover:bg-[#B51E13] text-white font-black rounded-lg uppercase shadow">
+                        💾 LƯU THAY ĐỔI PHIM
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- WIDGET TRỢ LÝ ẢO GEMINI AI                                -->
+    <!-- ========================================================= -->
+    <div class="fixed bottom-5 right-5 z-[90] flex flex-col items-end">
+        <div id="geminiChatWindow" class="hidden mb-3 w-[340px] sm:w-[380px] max-w-[calc(100vw-2rem)] bg-white rounded-2xl shadow-2xl border border-[#E5E0D8] overflow-hidden flex-col">
+            <div class="bg-[#231F20] text-white px-4 py-3 flex items-center justify-between border-b-2 border-[#DA291C]">
+                <div class="flex items-center gap-2">
+                    <div class="w-7 h-7 rounded-full bg-gradient-to-tr from-[#DA291C] to-[#F59E0B] flex items-center justify-center font-black text-xs">AI</div>
+                    <div>
+                        <div class="font-black text-xs uppercase">Trợ Lý CineStudent AI</div>
+                        <div class="text-[10px] text-gray-300">Hỏi đáp lịch chiếu, giá vé 80k/120k/250k</div>
+                    </div>
+                </div>
+                <button onclick="toggleGeminiChat()" class="text-xl leading-none hover:text-[#DA291C]">&times;</button>
+            </div>
+            <div id="geminiChatMessages" class="p-3.5 h-[300px] overflow-y-auto space-y-3 bg-[#F9F6F0] text-xs">
+                <div class="bg-white border border-[#E5E0D8] rounded-xl p-3 shadow-sm leading-relaxed">
+                    Xin chào! Mình là trợ lý ảo của <strong>CineStudent</strong> 🎬. Bạn cần hỏi lịch chiếu phim, giá vé (Thường 80k / VIP 120k / Đôi 250k) hay ưu đãi Sinh viên (-25%) / VIP (-35%)?
+                </div>
+            </div>
+            <div class="px-3 py-2 bg-white border-t border-[#E5E0D8] flex gap-1.5 overflow-x-auto">
+                <button onclick="sendQuickPrompt('Phim nào đang chiếu hôm nay?')" class="shrink-0 px-2.5 py-1 bg-[#F9F6F0] hover:bg-red-50 border rounded-full text-[11px] font-semibold">🎬 Phim đang chiếu?</button>
+                <button onclick="sendQuickPrompt('Giá vé thường, VIP, ghế đôi và giảm giá sinh viên/VIP?')" class="shrink-0 px-2.5 py-1 bg-[#F9F6F0] hover:bg-red-50 border rounded-full text-[11px] font-semibold">💰 Bảng giá vé?</button>
+            </div>
+            <form onsubmit="handleGeminiChatSubmit(event)" class="p-2.5 bg-white border-t border-[#E5E0D8] flex gap-2">
+                <input type="text" id="geminiChatInput" placeholder="Nhập câu hỏi..." class="flex-1 px-3 py-2 bg-[#F9F6F0] border rounded-full text-xs focus:outline-none focus:border-[#DA291C]">
+                <button type="submit" class="px-3.5 py-2 bg-[#DA291C] text-white font-bold text-xs rounded-full">Gửi</button>
+            </form>
+        </div>
+        <button onclick="toggleGeminiChat()" class="flex items-center gap-2 px-4 py-3 bg-[#DA291C] hover:bg-[#B51E13] text-white rounded-full shadow-2xl border-2 border-white transition transform hover:scale-105">
+            <span>✨</span>
+            <span class="font-extrabold text-xs uppercase">Hỏi Trợ Lý AI</span>
+        </button>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

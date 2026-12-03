@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thuyết Trình Đồ Án | CineStudent — Java OOP &amp; UML Architecture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="tech-grid-bg h-screen w-screen flex flex-col">
+
+    <!-- 1. THANH TIẾN TRÌNH & HEADER ĐIỀU KHIỂN -->
+    <div class="fixed top-0 left-0 right-0 z-40">
+        <div class="h-1 w-full bg-slate-900">
+            <div id="progressBar" class="h-full bg-gradient-to-r from-sky-400 via-cyan-300 to-blue-500" style="width: 8.33%;"></div>
+        </div>
+        <div class="px-4 sm:px-8 py-2.5 flex items-center justify-between bg-[#060B17]/85 backdrop-blur-md border-b border-slate-800/80">
+            <!-- Brand Mini -->
+            <div class="flex items-center gap-2.5">
+                <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-sky-400 to-blue-600 flex items-center justify-center font-black text-slate-950 text-xs shadow">
+                    CS
+                </div>
+                <div class="leading-tight">
+                    <span class="font-black text-xs sm:text-sm tracking-wider text-white">Cine<span class="text-sky-400">Student</span></span>
+                    <span class="hidden sm:inline text-[11px] text-slate-400 ml-2">| Đồ Án Lập Trình Hướng Đối Tượng (Java OOP + UML + SQL)</span>
+                </div>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-2">
+                <button onclick="goToSlide(4)" title="Đi tới Sơ đồ UML Class"
+                        class="px-3 py-1.5 rounded-lg bg-sky-500/10 hover:bg-sky-500/20 border border-sky-400/30 text-xs font-bold text-sky-300 transition flex items-center gap-1.5">
+                    <span>🧬</span><span class="hidden md:inline">UML Class</span>
+                </button>
+                <button onclick="goToSlide(7)" title="Đi tới Kiểm thử tương tác"
+                        class="px-3 py-1.5 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-400/30 text-xs font-bold text-emerald-300 transition flex items-center gap-1.5">
+                    <span>🧪</span><span class="hidden md:inline">Chạy Test</span>
+                </button>
+                <button onclick="toggleOverviewModal()" title="Xem toàn bộ slide (Phím G)"
+                        class="px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition flex items-center gap-1.5">
+                    <span>📑</span><span class="hidden sm:inline">Mục lục</span>
+                </button>
+                <button onclick="toggleFullscreen()" title="Toàn màn hình (Phím F)"
+                        class="px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200 transition flex items-center gap-1.5">
+                    <span>⛶</span><span class="hidden sm:inline">Toàn màn hình</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. KHUNG CHỨA 13 SLIDES -->
+    <main id="slidesViewport" class="relative flex-1 w-full mt-12 overflow-hidden">
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 1: TRANG BÌA & THÀNH VIÊN NHÓM (SỬA TRỰC TIẾP)      -->
+        <!-- ========================================================= -->
+        <section class="slide active" data-title="Trang Bìa & Thành Viên Nhóm">
+            <div class="max-w-6xl mx-auto min-h-full flex flex-col justify-center py-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- Left Hero -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-sky-500/30 text-sky-300 text-[11px] font-extrabold tracking-widest uppercase">
+                            Đồ Án Môn Học: Lập Trình Hướng Đối Tượng (OOP)
+                        </div>
+
+                        <div>
+                            <h1 class="text-5xl sm:text-6xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-white via-sky-200 to-sky-400 leading-none">
+                                CINESTUDENT
+                            </h1>
+                            <p class="text-xl sm:text-2xl font-extrabold text-white mt-3">
+                                Hệ Thống Quản Lý &amp; Đặt Vé Rạp Chiếu Phim Sinh Viên
+                            </p>
+                        </div>
+
+                        <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl">
+                            Thiết kế kiến trúc chuẩn <strong class="text-white">OOP &amp; UML</strong>, áp dụng <strong class="text-amber-400">Strategy Design Pattern</strong> để tách biệt chính sách giá vé &amp; cổng thanh toán QR, vận hành trên <strong class="text-white">Java Core Embedded HTTP Server</strong> kết hợp lưu trữ lai <strong class="text-white">MySQL + File I/O</strong> và giao diện <strong class="text-white">Web UI</strong>.
+                        </p>
+
+                        <!-- Tech Badges -->
+                        <div class="flex flex-wrap gap-2.5 pt-1">
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700 text-xs font-mono text-sky-300">⚡ Java Core OOP</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-700 text-xs font-mono text-indigo-300">🧬 UML 2.5 Standard</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-amber-500/40 text-xs font-mono text-amber-300">🏅 Strategy Pattern</span>
+                            <span class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-emerald-500/30 text-xs font-mono text-emerald-300">🗄️ MySQL + File I/O</span>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="pt-3 flex flex-wrap items-center gap-3">
+                            <button onclick="nextSlide()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-blue-400 hover:to-cyan-300 text-slate-950 font-black text-xs sm:text-sm shadow-lg shadow-cyan-500/25 transition flex items-center gap-2">
+                                <span>▶</span> Bắt Đầu Thuyết Trình
+                            </button>
+                            <button onclick="goToSlide(4)" class="px-5 py-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 font-bold text-xs sm:text-sm transition flex items-center gap-2">
+                                <span>🧬</span> Xem Sơ Đồ UML
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Editable Team Members Card -->
+                    <div class="lg:col-span-5">
+                        <div class="tech-card rounded-2xl p-6 shadow-2xl border border-slate-700/70 space-y-4">
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <div class="text-[10px] font-bold tracking-[0.2em] text-slate-400 uppercase">NHÓM THỰC HIỆN</div>
+                                    <h3 id="teamGroupTitle" contenteditable="true" oninput="saveTeamData()"
+                                        class="text-lg font-black text-white mt-0.5">
+                                        Nhóm 6 — Thành Viên Đồ Án
+                                    </h3>
+                                </div>
+                                <span id="teamCountBadge" class="px-2.5 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-[11px] font-bold">
+                                    3 Members
+                                </span>
+                            </div>
+
+                            <!-- Editable Members List -->
+                            <div id="teamMembersContainer" class="space-y-3"></div>
+
+                            <div class="pt-2 border-t border-slate-800 flex items-center justify-between gap-2 text-[11px] text-slate-400">
+                                <span>📝 Click trực tiếp vào tên hoặc vai trò để sửa ngay.</span>
+                                <div class="flex items-center gap-1.5 shrink-0">
+                                    <button onclick="addTeamMember()" class="px-2.5 py-1 rounded bg-sky-500/15 hover:bg-sky-500/25 text-sky-300 font-bold border border-sky-500/30 transition">
+                                        + Thêm TV
+                                    </button>
+                                    <button onclick="resetTeamData()" title="Khôi phục mặc định" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold border border-slate-700 transition">
+                                        ↺
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 2: BÀI TOÁN NGHIỆP VỤ & PHÂN QUYỀN 3 VAI TRÒ        -->
+        <!-- ========================================================= -->
+        <section class="slide" data-title="Bài Toán & Mục Tiêu">
+            <div class="max-w-6xl mx-auto space-y-6 py-2">
+                <div>
+                    <span class="text-xs font-mono font-bold uppercase tracking-widest text-sky-400">02 • PROJECT OVERVIEW</span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-white mt-1">Bài Toán Nghiệp Vụ &amp; Mục Tiêu Thiết Kế</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    <div class="tech-card rounded-2xl p-6 border-t-4 border-sky-400 space-y-3">
+                        <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-xl">🎯</div>
+                        <h3 class="text-lg font-extrabold text-white">Bài Toán Thực Tế</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Xây dựng hệ thống đặt vé và quản lý rạp chiếu phim dành cho sinh viên: sơ đồ 48 ghế trực quan (ghế thường, VIP, ghế đôi gộp), ưu đãi theo đối tượng, kiểm soát độ tuổi T18 bằng CCCD và quầy POS soát vé.
+                        </p>
+                    </div>
+
+                    <div class="tech-card rounded-2xl p-6 border-t-4 border-amber-400 space-y-3">
+                        <div class="w-11 h-11 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-xl">🏛️</div>
+                        <h3 class="text-lg font-extrabold text-white">Chuẩn Mực Java OOP</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Áp dụng trọn vẹn 4 trụ cột OOP: <strong>Đóng gói</strong>, <strong>Kế thừa</strong> (<code>User → Customer, Staff</code>), <strong>Đa hình</strong> (<code>TicketPricePolicy</code>, <code>PaymentMethod</code>) và <strong>Trừu tượng</strong>, đi kèm <code>BookingException</code> &amp; <code>Validator</code>.
+                        </p>
+                    </div>
+
+                    <div class="tech-card rounded-2xl p-6 border-t-4 border-emerald-400 space-y-3">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-xl">⚡</div>
+                        <h3 class="text-lg font-extrabold text-white">Gọn Nhẹ &amp; Bền Vững</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Chạy trực tiếp trên JDK chuẩn qua Embedded <code>HttpServer</code> (không phụ thuộc Tomcat/Spring). Đồng bộ lưu trữ lai giữa <strong>MySQL JDBC</strong> và <strong>File I/O</strong> trong thư mục <code>data/</code>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 3 Vai trò người dùng -->
+                <div class="tech-card rounded-2xl p-6">
+                    <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-sky-400 mb-4">Phân Quyền 3 Vai Trò Người Dùng (Role-Based Access Control)</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+                        <div class="bg-slate-950/70 rounded-xl p-4 border border-slate-800">
+                            <div class="font-black text-sky-400 mb-1.5">👤 CUSTOMER (Khách hàng)</div>
+                            <ul class="text-slate-300 space-y-1 list-disc list-inside text-xs">
+                                <li>Xem phim, chọn cụm rạp, suất chiếu &amp; ghế</li>
+                                <li>Xác thực Sinh viên (-25%) / Nâng cấp VIP (-35%)</li>
+                                <li>Thanh toán VietQR / MoMo &amp; Xuất trình vé điện tử</li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-950/70 rounded-xl p-4 border border-slate-800">
+                            <div class="font-black text-amber-400 mb-1.5">🖥️ STAFF (Nhân viên POS)</div>
+                            <ul class="text-slate-300 space-y-1 list-disc list-inside text-xs">
+                                <li>Đăng nhập Cổng nội bộ (<code>staff01</code>)</li>
+                                <li>Bán vé trực tiếp tại quầy cho khách lẻ</li>
+                                <li>Tra cứu mã vé, xác nhận thu tiền &amp; Check-in</li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-950/70 rounded-xl p-4 border border-slate-800">
+                            <div class="font-black text-purple-400 mb-1.5">🛡️ ADMIN (Quản trị viên)</div>
+                            <ul class="text-slate-300 space-y-1 list-disc list-inside text-xs">
+                                <li>Thêm, sửa, đổi trạng thái, xóa phim &amp; tải ảnh Poster</li>
+                                <li>Quản lý phòng chiếu, suất chiếu &amp; hủy/xóa vé</li>
+                                <li>Thống kê KPI doanh thu &amp; lưu trữ bền vững</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 3: KIẾN TRÚC PHÂN TẦNG 4-TIER                       -->
+        <!-- ========================================================= -->
+        <section class="slide" data-title="Kiến Trúc Phân Tầng (4-Tier)">
+            <div class="max-w-6xl mx-auto space-y-5 py-2">
+                <div class="flex flex-wrap items-end justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-mono font-bold uppercase tracking-widest text-sky-400">03 • SYSTEM ARCHITECTURE</span>
+                        <h2 class="text-2xl sm:text-4xl font-black text-white mt-1">Kiến Trúc Phân Tầng (4-Tier Layered Architecture)</h2>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-[11px] text-slate-300">
+                        👆 Bấm vào từng tầng để xem chi tiết
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Left: 4 Interactive Stack Layers -->
+                    <div class="lg:col-span-7 space-y-2.5">
+                        <!-- Tầng 1 -->
+                        <div id="layer-1" onclick="selectArchLayer(1)" class="layer-item selected tech-card rounded-xl p-4 flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <span class="text-xs font-mono font-black text-sky-400 shrink-0">TẦNG 1</span>
+                                <div>
+                                    <div class="font-black text-white text-sm sm:text-base">Presentation &amp; Entry Layer (Web UI + Main Server)</div>
+                                    <div class="text-xs font-mono text-slate-400 mt-0.5">web/ (index.html, css/style.css, js/app.js, uploads/) &amp; main.Main</div>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-[11px] font-semibold text-slate-300 shrink-0">View / API</span>
+                        </div>
+
+                        <div class="text-center text-[11px] font-mono text-slate-500">↓ Gọi nghiệp vụ qua REST API JSON (/api/*)</div>
+
+                        <!-- Tầng 2 -->
+                        <div id="layer-2" onclick="selectArchLayer(2)" class="layer-item tech-card rounded-xl p-4 flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <span class="text-xs font-mono font-black text-amber-400 shrink-0">TẦNG 2</span>
+                                <div>
+                                    <div class="font-black text-white text-sm sm:text-base">Business Logic, Strategy &amp; Utils Layer</div>
+                                    <div class="text-xs font-mono text-slate-400 mt-0.5">service.BookingService, policy.*, payment.*, utils.* (IdGenerator, Validator), exception.BookingException</div>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-[11px] font-semibold text-slate-300 shrink-0">Core OOP</span>
+                        </div>
+
+                        <div class="text-center text-[11px] font-mono text-slate-500">↓ Truy vấn &amp; ánh xạ đối tượng Domain Model (10 Class + 4 Enum)</div>
+
+                        <!-- Tầng 3 -->
+                        <div id="layer-3" onclick="selectArchLayer(3)" class="layer-item tech-card rounded-xl p-4 flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <span class="text-xs font-mono font-black text-emerald-400 shrink-0">TẦNG 3</span>
+                                <div>
+                                    <div class="font-black text-white text-sm sm:text-base">Domain Model &amp; Data Access Layer</div>
+                                    <div class="text-xs font-mono text-slate-400 mt-0.5">model.* (14 tệp) &amp; repository.* (CinemaRepository, DatabaseConfig)</div>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-[11px] font-semibold text-slate-300 shrink-0">Model / Repo</span>
+                        </div>
+
+                        <div class="text-center text-[11px] font-mono text-slate-500">↓ SQL Queries (MySQL JDBC) &amp; Đồng bộ đĩa (data/*.dat, .csv)</div>
+
+                        <!-- Tầng 4 -->
+                        <div id="layer-4" onclick="selectArchLayer(4)" class="layer-item tech-card rounded-xl p-4 flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <span class="text-xs font-mono font-black text-purple-400 shrink-0">TẦNG 4</span>
+                                <div>
+                                    <div class="font-black text-white text-sm sm:text-base">Storage Layer (MySQL &amp; File I/O Persistence)</div>
+                                    <div class="text-xs font-mono text-slate-400 mt-0.5">database/st_cinema_schema.sql, data/ (*.dat, *.csv) &amp; web/uploads/</div>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md bg-slate-900 border border-slate-700 text-[11px] font-semibold text-slate-300 shrink-0">Storage</span>
+                        </div>
+                    </div>
+
+                    <!-- Right: Selected Layer Detail Panel -->
+                    <div class="lg:col-span-5 tech-card rounded-2xl p-6 border border-sky-500/30 shadow-xl">
+                        <div id="archDetailContent" class="space-y-3"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 4: SƠ ĐỒ USE CASE HỆ THỐNG                          -->
+        <!-- ========================================================= -->
+        <section class="slide" data-title="UML Use Case Diagram">
+            <div class="max-w-6xl mx-auto space-y-5 py-2">
+                <div>
+                    <span class="text-xs font-mono font-bold uppercase tracking-widest text-sky-400">04 • UML BEHAVIORAL MODEL</span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-white mt-1">Sơ Đồ Use Case Hệ Thống (Tương Tác Theo Vai Trò)</h2>
+                </div>
+
+                <!-- Actor Filter Buttons -->
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <span class="text-slate-400 font-semibold mr-1">Lọc theo Tác nhân (Actor):</span>
+                    <button onclick="filterUseCase('ALL')" id="ucBtn-ALL" class="uc-filter-btn px-3.5 py-1.5 rounded-lg font-bold bg-blue-500 text-white shadow transition">
+                        Tất cả Vai Trò
+                    </button>
+                    <button onclick="filterUseCase('CUSTOMER')" id="ucBtn-CUSTOMER" class="uc-filter-btn px-3.5 py-1.5 rounded-lg font-bold bg-slate-900 border border-slate-700 text-slate-300 hover:border-sky-400 transition">
+                        👤 Khách Hàng (Customer)
+                    </button>
+                    <button onclick="filterUseCase('STAFF')" id="ucBtn-STAFF" class="uc-filter-btn px-3.5 py-1.5 rounded-lg font-bold bg-slate-900 border border-slate-700 text-slate-300 hover:border-amber-400 transition">
+                        🧑‍💼 Nhân Viên (Staff POS)
+                    </button>
+                    <button onclick="filterUseCase('ADMIN')" id="ucBtn-ADMIN" class="uc-filter-btn px-3.5 py-1.5 rounded-lg font-bold bg-slate-900 border border-slate-700 text-slate-300 hover:border-purple-400 transition">
+                        🛡️ Quản Trị Viên (Admin)
+                    </button>
+                </div>
+
+                <!-- Use Case Diagram Canvas -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center pt-2">
+                    <!-- Left Actors -->
+                    <div class="lg:col-span-2 flex lg:flex-col gap-3">
+                        <div id="actor-CUSTOMER" onclick="filterUseCase('CUSTOMER')" class="actor-card flex-1 tech-card rounded-2xl p-4 text-center border border-slate-700">
+                            <div class="text-3xl mb-1.5">👤</div>
+                            <div class="font-black text-white text-sm">Customer</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">Đặt vé &amp; Vé điện tử</div>
+                        </div>
+                        <div id="actor-STAFF" onclick="filterUseCase('STAFF')" class="actor-card flex-1 tech-card rounded-2xl p-4 text-center border border-slate-700">
+                            <div class="text-3xl mb-1.5">🧑‍💼</div>
+                            <div class="font-black text-white text-sm">Staff (POS)</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">Bán vé &amp; Soát vé</div>
+                        </div>
+                    </div>
+
+                    <!-- Center System Boundary -->
+                    <div class="lg:col-span-8 rounded-2xl border border-dashed border-sky-500/40 bg-slate-950/60 p-5 sm:p-6 space-y-4">
+                        <div class="text-center font-mono text-xs font-bold text-sky-400 tracking-wide">
+                            «System» CineStudent Booking &amp; Management
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                            <div data-actors="CUSTOMER,STAFF,ADMIN" class="uc-pill px-4 py-3.5 rounded-full border border-blue-500/40 bg-blue-950/30 text-center font-bold text-white">
+                                Đăng nhập / Xác thực
+                            </div>
+                            <div data-actors="CUSTOMER,STAFF" class="uc-pill px-4 py-3.5 rounded-full border border-blue-500/40 bg-blue-950/30 text-center font-bold text-white">
+                                Xem Phim &amp; Suất chiếu
+                            </div>
+                            <div data-actors="CUSTOMER,STAFF" class="uc-pill px-4 py-3.5 rounded-full border border-blue-500/40 bg-blue-950/30 text-center font-bold text-white">
+                                Chọn ghế &amp; Đặt vé (Booking)
+                            </div>
+
+                            <div data-actors="CUSTOMER,STAFF" class="uc-pill px-4 py-3.5 rounded-full border border-dashed border-cyan-400/50 bg-cyan-950/25 text-center font-semibold text-cyan-300">
+                                «include» Tính giá vé đa hình
+                            </div>
+                            <div data-actors="CUSTOMER,STAFF" class="uc-pill px-4 py-3.5 rounded-full border border-dashed border-cyan-400/50 bg-cyan-950/25 text-center font-semibold text-cyan-300">
+                                «include» Thanh toán VietQR / MoMo
+                            </div>
+                            <div data-actors="CUSTOMER" class="uc-pill px-4 py-3.5 rounded-full border border-blue-500/40 bg-blue-950/30 text-center font-bold text-white">
+                                Xuất trình Vé Điện Tử (QR)
+                            </div>
+
+                            <div data-actors="CUSTOMER" class="uc-pill px-4 py-3.5 rounded-full border border-blue-500/40 bg-blue-950/30 text-center font-bold text-white">
+                                Xác thực SV / Mua VIP / CCCD 18+
+                            </div>
+                            <div data-actors="STAFF,ADMIN" class="uc-pill px-4 py-3.5 rounded-full border border-amber-500/40 bg-amber-950/20 text-center font-bold text-amber-200">
+                                Xác nhận thu tiền &amp; Check-in POS
+                            </div>
+                            <div data-actors="ADMIN" class="uc-pill px-4 py-3.5 rounded-full border border-purple-500/40 bg-purple-950/25 text-center font-bold text-purple-200">
+                                Quản lý Phim, Suất chiếu &amp; Xóa vé
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Actor -->
+                    <div class="lg:col-span-2">
+                        <div id="actor-ADMIN" onclick="filterUseCase('ADMIN')" class="actor-card tech-card rounded-2xl p-5 text-center border border-slate-700">
+                            <div class="text-3xl mb-1.5">🛡️</div>
+                            <div class="font-black text-white text-sm">Admin / Manager</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">Quản trị toàn hệ thống</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 5: UML CLASS DIAGRAM TƯƠNG TÁC                      -->
+        <!-- ========================================================= -->
+        <section class="slide" data-title="UML Class Diagram (Model)">
+            <div class="max-w-6xl mx-auto space-y-5 py-2">
+                <div class="flex flex-wrap items-end justify-between gap-2">
+                    <div>
+                        <span class="text-xs font-mono font-bold uppercase tracking-widest text-sky-400">05 // UML STRUCTURAL MODELING (DOMAIN ENTITIES)</span>
+                        <h2 class="text-2xl sm:text-4xl font-black text-white mt-1">UML Class Diagram — Mô Hình Thực Thể Hệ Thống</h2>
+                    </div>
+                    <span class="px-3 py-1.5 rounded-full bg-slate-900 border border-slate-700 text-[11px] text-slate-300">
+                        👆 Bấm vào từng Class để xem thuộc tính &amp; quan hệ
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                    <!-- Left: Interactive UML Class Boxes -->
+                    <div class="lg:col-span-8 tech-card rounded-2xl p-5 space-y-4">
+                        <!-- Inheritance Hierarchy -->
+                        <div class="flex flex-col items-center">
+                            <div id="uml-User" onclick="selectUmlClass('User')" class="uml-node selected w-full max-w-xs rounded-xl border border-cyan-400 bg-cyan-950/30 p-3 text-center">
+                                <div class="text-[10px] font-mono text-cyan-300">«abstract»</div>
+                                <div class="font-black text-white text-base">User</div>
+                                <div class="text-[11px] font-mono text-slate-300 mt-1"># id, username, fullName, phone, role</div>
+                            </div>
+
+                            <div class="grid grid-cols-2 w-full max-w-lg text-center text-[11px] font-mono text-sky-400 my-1.5">
+                                <div>△ Kế thừa (extends)</div>
+                                <div>△ Kế thừa (extends)</div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
+                                <div id="uml-Customer" onclick="selectUmlClass('Customer')" class="uml-node rounded-xl border border-slate-700 bg-slate-900/80 p-3">
+                                    <div class="font-black text-amber-400 text-sm">Customer</div>
+                                    <div class="text-[11px] font-mono text-slate-300 mt-1">- customerType (NORMAL/STUDENT/VIP)<br>- schoolName, studentId, cccd</div>
+                                </div>
+                                <div id="uml-Staff" onclick="selectUmlClass('Staff')" class="uml-node rounded-xl border border-slate-700 bg-slate-900/80 p-3">
+                                    <div class="font-black text-sky-400 text-sm">Staff</div>
+                                    <div class="text-[11px] font-mono text-slate-300 mt-1">- staffCode: String<br>- branch: String</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Domain Entities Grid -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2 border-t border-slate-800">
+                            <div id="uml-Movie" onclick="selectUmlClass('Movie')" class="uml-node rounded-xl border border-slate-700 bg-slate-900/80 p-3">
+                                <div class="flex justify-between items-center gap-1">
+                                    <span class="font-black text-sky-300 text-xs">Movie</span>
+                                    <span class="text-[9px] font-mono text-slate-400">1 — * Showtime</span>
+                                </div>
+                                <div class="text-[10px] font-mono text-slate-400 mt-1">- movieId, title, genre<br>- duration, ageRating</div>
+                            </div>
+
+                            <div id="uml-CinemaRoom" onclick="selectUmlClass('CinemaRoom')" class="uml-node rounded-xl border border-slate-700 bg-slate-900/80 p-3">
+                                <div class="flex justify-between items-center gap-1">
+                                    <span class="font-black text-sky-300 text-xs">CinemaRoom</span>
+                                    <span class="text-[9px] font-mono text-slate-400">1 ◆— * Seat</span>
+                                </div>
+                                <div class="text-[10px] font-mono text-slate-400 mt-1">- roomId, roomName<br>- capacity: 48 seats</div>
+                            </div>
+
+                            <div id="uml-Seat" onclick="selectUmlClass('Seat')" class="uml-node rounded-xl border border-slate-700 bg-slate-900/80 p-3">
+                                <div class="flex justify-between items-center gap-1">
+                                    <span class="font-black text-sky-300 text-xs">Seat</span>
+                                    <span class="text-[9px] font-mono text-slate-400">1 — 0..1 Ticket</span>
+                                </div>
+                                <div class="text-[10px] font-mono text-slate-400 mt-1">- seatNumber, seatType<br>- booked: boolean</div>
+                            </div>
+
+                            <div id="uml-Showtime" onclick="selectUmlClass('Showtime')" class="uml-node rounded-xl border border-slate-700 bg-slate-900/80 p-3">
+                                <div class="flex justify-between items-center gap-1">
+                                    <span class="font-black text-sky-300 text-xs">Showtime</span>
+                                    <span class="text-[9px] font-mono text-slate-400">1 — * Ticket</span>
+                                </div>
+                                <div class="text-[10px] font-mono text-slate-400 mt-1">- showtimeId, movie<br>- startTime, seats[]</div>
+                            </div>
+
+                            <div id="uml-Booking" onclick="selectUmlClass('Booking')" class="uml-node rounded-xl border border-slate-700 bg-slate-900/80 p-3">
+                                <div class="flex justify-between items-center gap-1">
+                                    <span class="font-black text-amber-300 text-xs">Booking</span>
+                                    <span class="text-[9px] font-mono text-slate-400">1 ◆— * Ticket</span>
+                                </div>
+                                <div class="text-[10px] font-mono text-slate-400 mt-1">- bookingId, customer<br>- tickets[], totalAmount</div>
+                            </div>
+
+                            <div id="uml-Ticket" onclick="selectUmlClass('Ticket')" class="uml-node rounded-xl border border-slate-700 bg-slate-900/80 p-3">
+                                <div class="flex justify-between items-center gap-1">
+                                    <span class="font-black text-emerald-300 text-xs">Ticket</span>
+                                    <span class="text-[9px] font-mono text-slate-400">* — 1 Showtime</span>
+                                </div>
+                                <div class="text-[10px] font-mono text-slate-400 mt-1">- ticketId, ownerUser<br>- finalPrice, checkedIn</div>
+                            </div>
+
+                            <div id="uml-Payment" onclick="selectUmlClass('Payment')" class="uml-node rounded-xl border border-slate-700 bg-slate-900/80 p-3 sm:col-span-2">
+                                <div class="flex justify-between items-center gap-1">
+                                    <span class="font-black text-purple-300 text-xs">Payment</span>
+                                    <span class="text-[9px] font-mono text-slate-400">1 — 1 Booking (Transaction)</span>
+                                </div>
+                                <div class="text-[10px] font-mono text-slate-400 mt-1">- paymentId, amount, paymentMethod (VietQR / MoMo)<br>- paymentStatus: PaymentStatus (PENDING / PAID / FAILED)</div>
+                            </div>
+                        </div>
+
+                        <!-- Enum Row -->
+                        <div class="flex flex-wrap items-center gap-2 pt-1 text-[11px] font-mono">
+                            <span class="text-slate-400">«enum» (click xem):</span>
+                            <button id="uml-UserRole" onclick="selectUmlClass('UserRole')" class="uml-node px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-sky-300">UserRole</button>
+                            <button id="uml-CustomerType" onclick="selectUmlClass('CustomerType')" class="uml-node px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-amber-300">CustomerType</button>
+                            <button id="uml-SeatType" onclick="selectUmlClass('SeatType')" class="uml-node px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-pink-300">SeatType</button>
+                            <button id="uml-PaymentStatus" onclick="selectUmlClass('PaymentStatus')" class="uml-node px-2.5 py-1 rounded bg-slate-900 border border-slate-700 text-emerald-300">PaymentStatus</button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Class Inspector Panel -->
+                    <div class="lg:col-span-4 tech-card rounded-2xl p-5 border border-sky-500/30 space-y-4">
+                        <div id="umlInspector"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 6: UML STRATEGY PATTERN + DEMO ĐA HÌNH TRỰC TIẾP    -->
+        <!-- ========================================================= -->
+        <section class="slide" data-title="UML Strategy Pattern & Demo">
+            <div class="max-w-6xl mx-auto space-y-5 py-2">
+                <div>
+                    <span class="text-xs font-mono font-bold uppercase tracking-widest text-sky-400">06 // DESIGN PATTERNS &amp; POLYMORPHISM</span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-white mt-1">Strategy Pattern: Chính Sách Giá Vé &amp; Thanh Toán QR</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- UML Interfaces -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="tech-card rounded-2xl p-5 space-y-3 border border-amber-500/30">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-xs font-bold text-amber-400">«interface» policy.TicketPricePolicy</span>
+                                <code class="text-[11px] text-slate-400">+ calculatePrice(Seat): double</code>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                                <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800">
+                                    <div class="font-bold text-white">NormalCustomerPricePolicy</div>
+                                    <div class="text-slate-400 mt-1">Nguyên giá <strong>100%</strong> theo đơn giá ghế.</div>
+                                </div>
+                                <div class="bg-slate-950/80 p-3.5 rounded-xl border border-sky-500/30">
+                                    <div class="font-bold text-sky-300">StudentPricePolicy</div>
+                                    <div class="text-slate-300 mt-1">Giảm <strong>25%</strong> (yêu cầu Tên trường + MSSV).</div>
+                                </div>
+                                <div class="bg-slate-950/80 p-3.5 rounded-xl border border-amber-500/30">
+                                    <div class="font-bold text-amber-300">VipPricePolicy</div>
+                                    <div class="text-slate-300 mt-1">Giảm <strong>35%</strong> cho thành viên VIP.</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tech-card rounded-2xl p-5 space-y-3 border border-emerald-500/30">
+                            <div class="flex items-center justify-between">
+                                <span class="font-mono text-xs font-bold text-emerald-400">«interface» payment.PaymentMethod</span>
+                                <code class="text-[11px] text-slate-400">+ pay(double amount): boolean</code>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                                <div class="bg-slate-950/80 p-3.5 rounded-xl border border-emerald-500/30">
+                                    <div class="font-bold text-emerald-400">🏦 BankTransferPayment</div>
+                                    <div class="text-slate-300 mt-1">Chuyển khoản VietQR — Vietcombank (<code>1046694211</code>).</div>
+                                </div>
+                                <div class="bg-slate-950/80 p-3.5 rounded-xl border border-pink-500/30">
+                                    <div class="font-bold text-pink-400">📱 EWalletPayment</div>
+                                    <div class="text-slate-300 mt-1">Ví điện tử MoMo QR (<code>PSP2633417600000235</code>).</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Polymorphism Simulator -->
+                    <div class="lg:col-span-5 tech-card rounded-2xl p-6 border border-sky-400/40 flex flex-col justify-between space-y-4">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded bg-sky-500/15 text-sky-300 text-[10px] font-mono font-bold uppercase">⚡ Live Strategy Demo</span>
+                            <h3 class="text-lg font-black text-white mt-2">Mô Phỏng Đa Hình Tính Giá Vé</h3>
+                            <p class="text-xs text-slate-400 mt-1">Chọn loại ghế và đối tượng để kiểm chứng kết quả từ <code>TicketPricePolicy</code>:</p>
+
+                            <div class="mt-4 space-y-3 text-xs">
+                                <div>
+                                    <label class="block text-slate-300 font-bold mb-1.5">1. Loại ghế (SeatType):</label>
+                                    <div class="grid grid-cols-3 gap-2">
+                                        <button onclick="setDemoSeat('NORMAL', 80000)" id="demoSeat-NORMAL" class="demo-seat-btn py-2 rounded-lg font-bold border border-sky-400 bg-sky-500/20 text-white">Thường (80k)</button>
+                                        <button onclick="setDemoSeat('VIP', 120000)" id="demoSeat-VIP" class="demo-seat-btn py-2 rounded-lg font-bold border border-slate-700 bg-slate-900 text-slate-300">VIP (120k)</button>
+                                        <button onclick="setDemoSeat('COUPLE', 250000)" id="demoSeat-COUPLE" class="demo-seat-btn py-2 rounded-lg font-bold border border-slate-700 bg-slate-900 text-slate-300">Đôi (250k)</button>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-slate-300 font-bold mb-1.5">2. Chiến lược giá (CustomerType):</label>
+                                    <div class="grid grid-cols-3 gap-2">
+                                        <button onclick="setDemoPolicy('NORMAL', 1.0, 'NormalCustomerPricePolicy')" id="demoPol-NORMAL" class="demo-pol-btn py-2 rounded-lg font-bold border border-slate-700 bg-slate-900 text-slate-300">Thường</button>
+                                        <button onclick="setDemoPolicy('STUDENT', 0.75, 'StudentPricePolicy')" id="demoPol-STUDENT" class="demo-pol-btn py-2 rounded-lg font-bold border border-amber-400 bg-amber-500/20 text-amber-300">SV (-25%)</button>
+                                        <button onclick="setDemoPolicy('VIP', 0.65, 'VipPricePolicy')" id="demoPol-VIP" class="demo-pol-btn py-2 rounded-lg font-bold border border-slate-700 bg-slate-900 text-slate-300">VIP (-35%)</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-950/90 rounded-xl p-4 border border-slate-800 space-y-1.5">
+                            <div class="text-[11px] font-mono text-slate-400">Implementation: <span id="demoClassLabel" class="text-sky-300">StudentPricePolicy</span></div>
+                            <div class="flex items-baseline justify-between pt-1">
+                                <span class="text-xs font-bold text-slate-300">Giá vé cuối cùng:</span>
+                                <span id="demoPriceResult" class="text-2xl font-black text-amber-400">60.000 đ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 7: LUỒNG NGHIỆP VỤ BOOKINGSERVICE & VALIDATOR       -->
+        <!-- ========================================================= -->
+        <section class="slide" data-title="Luồng BookingService & Validator">
+            <div class="max-w-6xl mx-auto space-y-6 py-2">
+                <div>
+                    <span class="text-xs font-mono font-bold uppercase tracking-widest text-sky-400">07 // BUSINESS WORKFLOW &amp; VALIDATION</span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-white mt-1">Luồng Đặt Vé Trong <code>BookingService</code> &amp; <code>Validator</code></h2>
+                </div>
+
+                <!-- 5-Step Sequence Flow -->
+                <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 text-xs">
+                    <div class="tech-card rounded-xl p-4 border-b-4 border-sky-400">
+                        <div class="font-mono font-black text-sky-400 text-lg">01</div>
+                        <div class="font-bold text-white mt-1">Kiểm tra đầu vào</div>
+                        <p class="text-slate-400 mt-1">Validate họ tên, SĐT chuẩn Việt Nam bằng Regex.</p>
+                    </div>
+                    <div class="tech-card rounded-xl p-4 border-b-4 border-amber-400">
+                        <div class="font-mono font-black text-amber-400 text-lg">02</div>
+                        <div class="font-bold text-white mt-1">Xác thực đặc thù</div>
+                        <p class="text-slate-400 mt-1">SV: Tên trường + MSSV. Phim T18: CCCD 12 số &amp; đủ 18 tuổi.</p>
+                    </div>
+                    <div class="tech-card rounded-xl p-4 border-b-4 border-rose-500">
+                        <div class="font-mono font-black text-rose-400 text-lg">03</div>
+                        <div class="font-bold text-white mt-1">Khóa ghế trống</div>
+                        <p class="text-slate-400 mt-1">Kiểm tra <code>seat.isBooked()</code> chống đặt trùng ghế.</p>
+                    </div>
+                    <div class="tech-card rounded-xl p-4 border-b-4 border-purple-400">
+                        <div class="font-mono font-black text-purple-400 text-lg">04</div>
+                        <div class="font-bold text-white mt-1">Tính giá &amp; Xuất vé</div>
+                        <p class="text-slate-400 mt-1">Gọi <code>TicketPricePolicy</code> &amp; <code>IdGenerator</code> sinh mã <code>CS-*</code>.</p>
+                    </div>
+                    <div class="tech-card rounded-xl p-4 border-b-4 border-emerald-400">
+                        <div class="font-mono font-black text-emerald-400 text-lg">05</div>
+                        <div class="font-bold text-white mt-1">Lưu bền vững</div>
+                        <p class="text-slate-400 mt-1">Gọi <code>repo.saveAll()</code> đồng bộ MySQL &amp; File I/O.</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
+                    <div class="tech-card rounded-2xl p-5 space-y-2.5">
+                        <h3 class="font-mono font-bold text-amber-400 uppercase">🛡️ Ràng Buộc Bảo Vệ Dữ Liệu (Validator &amp; Exception)</h3>
+                        <ul class="space-y-2 text-slate-300 leading-relaxed">
+                            <li>• <strong>Xác minh độ tuổi T18:</strong> Sử dụng <code>java.time.LocalDate</code> và <code>Period.between()</code> tính chính xác số tuổi từ ngày sinh CCCD, chặn ngay nếu chưa đủ 18 tuổi.</li>
+                            <li>• <strong>Xác thực Sinh viên:</strong> Bắt buộc điền đầy đủ cả 2 thông tin <em>Tên trường</em> và <em>Mã số sinh viên</em>.</li>
+                            <li>• <strong>Custom Exception:</strong> Ném ngoại lệ <code>BookingException</code> với thông báo lỗi tiếng Việt rõ ràng trả về API.</li>
+                        </ul>
+                    </div>
+
+                    <div class="tech-card rounded-2xl p-5 space-y-2.5">
+                        <h3 class="font-mono font-bold text-emerald-400 uppercase">🎫 Nghiệp Vụ Quầy POS &amp; Hủy Vé Giải Phóng Ghế</h3>
+                        <ul class="space-y-2 text-slate-300 leading-relaxed">
+                            <li>• <code>posConfirmPayment(ticketId)</code>: Chuyển trạng thái vé sang <code>PAID</code> và lưu đồng bộ.</li>
+                            <li>• <code>posCheckIn(ticketId)</code>: Kiểm tra vé đã thanh toán trước khi đánh dấu <code>checkedIn = true</code>.</li>
+                            <li>• <code>deleteTicket(ticketId)</code>: Xóa vé và <strong>tự động mở khóa lại ghế trống</strong> (<code>seat.setBooked(false)</code>).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 8: TRÌNH CHẠY KIỂM THỬ TƯƠNG TÁC (FAIL-FAST TEST)   -->
+        <!-- ========================================================= -->
+        <section class="slide" data-title="Kiểm Thử Tương Tác (Test Runner)">
+            <div class="max-w-6xl mx-auto space-y-5 py-2">
+                <div class="flex flex-wrap items-end justify-between gap-3">
+                    <div>
+                        <span class="text-xs font-mono font-bold uppercase tracking-widest text-emerald-400">08 // INTERACTIVE UNIT &amp; INTEGRATION TESTING</span>
+                        <h2 class="text-2xl sm:text-4xl font-black text-white mt-1">Kiểm Thử Tương Tác — Luồng Fail-Fast <code>BookingService</code></h2>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="clearAllFaultsAndRun()"
+                                class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 font-bold text-xs transition">
+                            ✅ Kịch bản chuẩn (0 lỗi)
+                        </button>
+                        <button id="runTestPipelineBtn" onclick="runInteractiveTestPipeline()"
+                                class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-400 hover:from-emerald-400 hover:to-cyan-300 text-slate-950 font-black text-xs shadow-lg shadow-emerald-500/20 transition flex items-center gap-1.5">
+                            <span>▶</span> Chạy Kiểm Thử
+                        </button>
+                        <button onclick="resetInteractiveTests()"
+                                class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 font-bold text-xs transition">
+                            ↺ Reset
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                    <!-- Left: Fault Injection Checkboxes -->
+                    <div class="lg:col-span-5 tech-card rounded-2xl p-5 border border-slate-700/80 space-y-3.5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-xs font-mono font-bold uppercase tracking-wider text-amber-400">⚠️ Tích Chọn Trường Hợp Lỗi Giả Lập</h3>
+                            <span id="faultCountBadge" class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-mono text-[10px] font-bold">
+                                0 lỗi đã tích
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Tích vào bất kỳ trường hợp lỗi nào bên dưới rồi bấm <strong class="text-white">▶ Chạy Kiểm Thử</strong>. Khi gặp lỗi, bước đó sẽ <strong class="text-rose-400">báo đỏ</strong> và <strong class="text-amber-300">các lệnh phía sau sẽ dừng, không chạy</strong>.
+                        </p>
+
+                        <div class="space-y-2.5 text-xs">
+                            <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-950/75 border border-slate-800 hover:border-rose-500/50 cursor-pointer transition">
+                                <input type="checkbox" id="fault-1" onchange="onFaultCheckboxChange()" class="mt-0.5 w-4 h-4 accent-rose-500 rounded cursor-pointer">
+                                <div>
+                                    <div class="font-bold text-white">Lỗi Bước 1: Số điện thoại không hợp lệ</div>
+                                    <div class="text-[11px] font-mono text-slate-400 mt-0.5">Input: phone = "12345" → Validator.validatePhone()</div>
+                                </div>
+                            </label>
+
+                            <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-950/75 border border-slate-800 hover:border-rose-500/50 cursor-pointer transition">
+                                <input type="checkbox" id="fault-2" onchange="onFaultCheckboxChange()" class="mt-0.5 w-4 h-4 accent-rose-500 rounded cursor-pointer">
+                                <div>
+                                    <div class="font-bold text-white">Lỗi Bước 2: Chưa đủ 18 tuổi (Phim T18) / Thiếu MSSV</div>
+                                    <div class="text-[11px] font-mono text-slate-400 mt-0.5">Input: dob = "2010-05-12" (16 tuổi) → validateAdultAge()</div>
+                                </div>
+                            </label>
+
+                            <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-950/75 border border-slate-800 hover:border-rose-500/50 cursor-pointer transition">
+                                <input type="checkbox" id="fault-3" onchange="onFaultCheckboxChange()" class="mt-0.5 w-4 h-4 accent-rose-500 rounded cursor-pointer">
+                                <div>
+                                    <div class="font-bold text-white">Lỗi Bước 3: Đặt trùng ghế đã khóa</div>
+                                    <div class="text-[11px] font-mono text-slate-400 mt-0.5">Input: seat = "C3" (isBooked == true) → Chặn đặt trùng</div>
+                                </div>
+                            </label>
+
+                            <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-950/75 border border-slate-800 hover:border-rose-500/50 cursor-pointer transition">
+                                <input type="checkbox" id="fault-4" onchange="onFaultCheckboxChange()" class="mt-0.5 w-4 h-4 accent-rose-500 rounded cursor-pointer">
+                                <div>
+                                    <div class="font-bold text-white">Lỗi Bước 4: Giao dịch thanh toán QR thất bại</div>
+                                    <div class="text-[11px] font-mono text-slate-400 mt-0.5">PaymentMethod.pay() trả về false (Hủy giao dịch)</div>
+                                </div>
+                            </label>
+
+                            <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-950/75 border border-slate-800 hover:border-rose-500/50 cursor-pointer transition">
+                                <input type="checkbox" id="fault-5" onchange="onFaultCheckboxChange()" class="mt-0.5 w-4 h-4 accent-rose-500 rounded cursor-pointer">
+                                <div>
+                                    <div class="font-bold text-white">Lỗi Bước 5: Mất kết nối SQL / Lỗi ghi File I/O</div>
+                                    <div class="text-[11px] font-mono text-slate-400 mt-0.5">CinemaRepository.saveAll() → Rollback mở lại ghế</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Right: 5-Step Pipeline Execution & Console -->
+                    <div class="lg:col-span-7 space-y-4">
+                        <div class="tech-card rounded-2xl p-5 border border-slate-700/80 space-y-2.5">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-mono font-bold uppercase tracking-wider text-sky-400">⚡ Chuỗi Lệnh Thực Thi (Sequential Fail-Fast)</span>
+                                <span id="testPipelineSummary" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 font-mono text-[11px] font-bold">
+                                    Sẵn sàng kiểm thử
+                                </span>
+                            </div>
+
+                            <div id="testStepsList" class="space-y-2.5"></div>
+                        </div>
+
+                        <!-- Live Console Log -->
+                        <div class="rounded-2xl bg-[#040812] border border-slate-800 p-4 font-mono text-[11px] space-y-1.5">
+                            <div class="flex items-center justify-between text-slate-500 pb-1.5 border-b border-slate-800/80">
+                                <span>$ java -cp out test.BookingServiceTestRunner</span>
+                                <span id="testDurationBadge">0 ms</span>
+                            </div>
+                            <div id="testConsoleOutput" class="space-y-1 max-h-36 overflow-y-auto text-slate-300 leading-relaxed">
+                                <div class="text-slate-500">// Tích chọn lỗi (nếu muốn) và bấm "▶ Chạy Kiểm Thử" để xem kết quả...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 9: LƯU TRỮ LAI (MYSQL SCHEMA + FILE I/O)            -->
+        <!-- ========================================================= -->
+        <section class="slide" data-title="Cơ Sở Dữ Liệu & File I/O">
+            <div class="max-w-6xl mx-auto space-y-6 py-2">
+                <div>
+                    <span class="text-xs font-mono font-bold uppercase tracking-widest text-sky-400">09 // DATA PERSISTENCE LAYER</span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-white mt-1">Lưu Trữ Lai Bền Vững: MySQL JDBC &amp; File I/O</h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- MySQL Schema -->
+                    <div class="tech-card rounded-2xl p-6 space-y-4 border-l-4 border-purple-400">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-black text-white text-base">🗄️ Lược Đồ Quan Hệ MySQL</h3>
+                            <code class="text-xs text-purple-300">st_cinema_schema.sql</code>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Kết nối qua <code>DatabaseConfig.java</code> (JDBC UTF-8), tổ chức 4 bảng chính liên kết bằng khóa ngoại <code>ON DELETE CASCADE</code>:
+                        </p>
+                        <div class="grid grid-cols-2 gap-2.5 text-xs font-mono">
+                            <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800">
+                                <div class="text-purple-300 font-bold">users</div>
+                                <div class="text-[11px] text-slate-400 mt-1">user_id, role, customer_type, school_name, student_id, cccd</div>
+                            </div>
+                            <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800">
+                                <div class="text-purple-300 font-bold">movies</div>
+                                <div class="text-[11px] text-slate-400 mt-1">movie_id, title, age_rating, is_showing, poster_url</div>
+                            </div>
+                            <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800">
+                                <div class="text-purple-300 font-bold">showtimes</div>
+                                <div class="text-[11px] text-slate-400 mt-1">showtime_id, movie_id (FK), room_name, base_price</div>
+                            </div>
+                            <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800">
+                                <div class="text-purple-300 font-bold">tickets</div>
+                                <div class="text-[11px] text-slate-400 mt-1">ticket_id, owner_username, seat_code, final_price, checked_in</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- File I/O Persistence -->
+                    <div class="tech-card rounded-2xl p-6 space-y-4 border-l-4 border-emerald-400">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-black text-white text-base">📁 File I/O Persistence</h3>
+                            <code class="text-xs text-emerald-300">CinemaRepository.java</code>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Tự động đồng bộ toàn bộ thay đổi của Quản trị viên và khách hàng xuống thư mục <code>data/</code> bằng chuẩn UTF-8, bảo toàn dữ liệu qua mỗi lần khởi động lại <code>localhost</code>:
+                        </p>
+                        <ul class="space-y-2 text-xs text-slate-300">
+                            <li class="bg-slate-950/80 px-3.5 py-2.5 rounded-lg border border-slate-800 flex justify-between">
+                                <code class="text-emerald-300">data/movies.dat</code><span>Danh sách phim, poster &amp; trạng thái chiếu</span>
+                            </li>
+                            <li class="bg-slate-950/80 px-3.5 py-2.5 rounded-lg border border-slate-800 flex justify-between">
+                                <code class="text-emerald-300">data/showtimes.dat</code><span>Suất chiếu &amp; trạng thái khóa 48 ghế</span>
+                            </li>
+                            <li class="bg-slate-950/80 px-3.5 py-2.5 rounded-lg border border-slate-800 flex justify-between">
+                                <code class="text-emerald-300">data/tickets.dat &amp; .csv</code><span>Lịch sử vé &amp; file CSV sao lưu đối soát</span>
+                            </li>
+                            <li class="bg-slate-950/80 px-3.5 py-2.5 rounded-lg border border-slate-800 flex justify-between">
+                                <code class="text-emerald-300">data/customers.dat</code><span>Hồ sơ khách hàng, SV &amp; thành viên VIP</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 10: TẦNG GIAO TIẾP BACKEND & REST API (MAIN.JAVA)   -->
+        <!-- ========================================================= -->
+        <section class="slide" data-title="REST API & Embedded Server">
+            <div class="max-w-6xl mx-auto space-y-6 py-2">
+                <div>
+                    <span class="text-xs font-mono font-bold uppercase tracking-widest text-sky-400">10 // BACKEND HTTP SERVER &amp; API</span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-white mt-1">Embedded HTTP Server &amp; Hệ Thống REST API</h2>
+                </div>
+
+                <div class="tech-card rounded-2xl overflow-hidden border border-slate-700/80">
+                    <div class="bg-slate-900/90 px-5 py-3 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <span class="font-bold text-white"><code>src/main/Main.java</code> — Sử dụng <code>com.sun.net.httpserver.HttpServer</code> đa luồng trên cổng <code>8080</code></span>
+                        <span class="px-2.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono font-bold">JSON UTF-8</span>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead>
+                                <tr class="bg-slate-950/80 text-slate-400 uppercase text-[11px] font-mono">
+                                    <th class="p-3.5">Phân Hệ</th>
+                                    <th class="p-3.5">Endpoint API</th>
+                                    <th class="p-3.5">Chức Năng Xử Lý</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800/80 text-slate-300">
+                                <tr class="hover:bg-slate-800/40">
+                                    <td class="p-3.5 font-bold text-sky-300">Khởi tạo &amp; Static</td>
+                                    <td class="p-3.5 font-mono text-cyan-300">GET / , /api/bootstrap</td>
+                                    <td class="p-3.5">Phục vụ tệp tĩnh trong <code>web/</code> và cung cấp dữ liệu phim, suất chiếu, ghế.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/40">
+                                    <td class="p-3.5 font-bold text-amber-300">Xác thực &amp; Hạng thẻ</td>
+                                    <td class="p-3.5 font-mono text-cyan-300">POST /api/auth/login, /register, /customer/upgrade</td>
+                                    <td class="p-3.5">Đăng nhập 3 vai trò, đăng ký mới, xác thực Sinh viên &amp; nâng cấp VIP.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/40">
+                                    <td class="p-3.5 font-bold text-rose-400">Đặt vé &amp; Vé của tôi</td>
+                                    <td class="p-3.5 font-mono text-cyan-300">POST /api/bookings/create, /api/tickets/my</td>
+                                    <td class="p-3.5">Khóa ghế, tính giá đa hình, xuất vé và lọc vé điện tử theo tài khoản sở hữu.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/40">
+                                    <td class="p-3.5 font-bold text-emerald-400">Quầy POS Nhân viên</td>
+                                    <td class="p-3.5 font-mono text-cyan-300">POST /api/pos/confirm-payment, /api/pos/checkin</td>
+                                    <td class="p-3.5">Thu tiền và đánh dấu Check-in vào phòng chiếu.</td>
+                                </tr>
+                                <tr class="hover:bg-slate-800/40">
+                                    <td class="p-3.5 font-bold text-purple-300">Quản trị Admin</td>
+                                    <td class="p-3.5 font-mono text-cyan-300">POST /api/admin/movies/*, /showtimes/*, /tickets/delete</td>
+                                    <td class="p-3.5">Thêm/sửa/xóa phim (upload ảnh Poster), suất chiếu, xóa vé giải phóng ghế.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 11: GIAO DIỆN WEB UI & TRẢI NGHIỆM NGƯỜI DÙNG       -->
+        <!-- ========================================================= -->
+        <section class="slide" data-title="Giao Diện Web UI">
+            <div class="max-w-6xl mx-auto space-y-6 py-2">
+                <div>
+                    <span class="text-xs font-mono font-bold uppercase tracking-widest text-sky-400">11 // FRONTEND WEB UI</span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-white mt-1">Trải Nghiệm Đặt Vé Trực Quan &amp; Vé Điện Tử</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+                    <div class="tech-card rounded-2xl p-5 space-y-2.5 border-t-4 border-sky-400">
+                        <div class="text-2xl">💺</div>
+                        <h3 class="font-black text-white text-sm">Sơ Đồ 48 Ghế Chuẩn Rạp</h3>
+                        <p class="text-slate-300 leading-relaxed">
+                            Hàng A–B ghế thường (80k), khu trung tâm C–E ghế VIP (120k), 2 hàng cao nhất F–G là <strong>ghế đôi gộp 2 chỗ</strong> (250k).
+                        </p>
+                    </div>
+
+                    <div class="tech-card rounded-2xl p-5 space-y-2.5 border-t-4 border-emerald-400">
+                        <div class="text-2xl">📱</div>
+                        <h3 class="font-black text-white text-sm">Quét Mã QR Tự Động</h3>
+                        <p class="text-slate-300 leading-relaxed">
+                            Thanh toán không tiền mặt 100% qua <strong>VietQR Vietcombank</strong> và <strong>Ví điện tử MoMo</strong> sinh mã tự động theo số tiền.
+                        </p>
+                    </div>
+
+                    <div class="tech-card rounded-2xl p-5 space-y-2.5 border-t-4 border-amber-400">
+                        <div class="text-2xl">🎫</div>
+                        <h3 class="font-black text-white text-sm">Xuất Trình Vé Điện Tử</h3>
+                        <p class="text-slate-300 leading-relaxed">
+                            Thẻ Mobile E-Ticket Pass kèm mã QR soát vé tại cửa rạp, cách ly bảo mật theo từng tài khoản khách hàng.
+                        </p>
+                    </div>
+
+                    <div class="tech-card rounded-2xl p-5 space-y-2.5 border-t-4 border-purple-400">
+                        <div class="text-2xl">🖼️</div>
+                        <h3 class="font-black text-white text-sm">Quản Trị &amp; Upload Ảnh</h3>
+                        <p class="text-slate-300 leading-relaxed">
+                            Admin thêm/chỉnh sửa đầy đủ thông tin phim, tải ảnh Poster trực tiếp từ máy tính và theo dõi KPI doanh thu.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="tech-card rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <div class="space-y-1 max-w-xl">
+                        <div class="text-xs font-mono font-bold uppercase text-sky-400">Cấu Trúc Thư Mục Frontend Tách Biệt</div>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Tách rõ <code>web/index.html</code>, <code>web/css/style.css</code>, <code>web/js/app.js</code> và thư mục <code>web/uploads/</code>, thiết kế Responsive mượt mà trên cả máy tính lẫn điện thoại.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 text-[11px] font-bold">
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-800 text-slate-200 border border-slate-600">Thường: 80.000đ</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/40">VIP: 120.000đ</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-pink-500/15 text-pink-300 border border-pink-500/40">♥ Đôi gộp: 250.000đ</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 12: ĐÁNH GIÁ KIẾN TRÚC & HƯỚNG MỞ RỘNG              -->
+        <!-- ========================================================= -->
+        <section class="slide" data-title="Đánh Giá & Hướng Mở Rộng">
+            <div class="max-w-6xl mx-auto space-y-6 py-2">
+                <div>
+                    <span class="text-xs font-mono font-bold uppercase tracking-widest text-sky-400">12 // ARCHITECTURE EVALUATION</span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-white mt-1">Ưu Điểm Kiến Trúc &amp; Hướng Phát Triển</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="tech-card rounded-2xl p-6 border-t-4 border-emerald-400 space-y-4">
+                        <h3 class="text-lg font-black text-emerald-400 flex items-center gap-2">
+                            <span>✅</span> Điểm Mạnh Nổi Bật
+                        </h3>
+                        <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+                            <li class="flex gap-2.5">
+                                <span class="text-emerald-400 font-black">1.</span>
+                                <span><strong>Chuẩn mực OOP &amp; UML:</strong> Đầy đủ 4 trụ cột OOP, mô hình thực thể đầy đủ (<code>CinemaRoom</code>, <code>Booking</code>, <code>Payment</code>, <code>Ticket</code>) và áp dụng rõ Strategy Pattern.</span>
+                            </li>
+                            <li class="flex gap-2.5">
+                                <span class="text-emerald-400 font-black">2.</span>
+                                <span><strong>Triển khai tức thì (Zero-Config):</strong> Chạy trực tiếp trên JDK chuẩn, không cần cài đặt Tomcat/Spring phức tạp, rất thuận tiện khi bảo vệ đồ án.</span>
+                            </li>
+                            <li class="flex gap-2.5">
+                                <span class="text-emerald-400 font-black">3.</span>
+                                <span><strong>Lưu trữ lai an toàn:</strong> Đồng bộ giữa MySQL JDBC và File I/O giúp bảo toàn dữ liệu khi khởi động lại server kể cả khi chạy offline.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="tech-card rounded-2xl p-6 border-t-4 border-amber-400 space-y-4">
+                        <h3 class="text-lg font-black text-amber-400 flex items-center gap-2">
+                            <span>🚀</span> Hướng Tối Ưu &amp; Mở Rộng
+                        </h3>
+                        <ul class="space-y-3 text-xs sm:text-sm text-slate-300">
+                            <li class="flex gap-2.5">
+                                <span class="text-amber-400 font-black">1.</span>
+                                <span><strong>Modular hóa Controller &amp; Repository:</strong> Tách <code>Main.java</code> thành các Controller riêng (<code>AuthController</code>, <code>BookingController</code>) và tách Repository theo từng bảng.</span>
+                            </li>
+                            <li class="flex gap-2.5">
+                                <span class="text-amber-400 font-black">2.</span>
+                                <span><strong>Bảo mật nâng cao:</strong> Băm mật khẩu bằng BCrypt và cấp phiên đăng nhập JWT Token cho từng API.</span>
+                            </li>
+                            <li class="flex gap-2.5">
+                                <span class="text-amber-400 font-black">3.</span>
+                                <span><strong>Tích hợp Webhook thực tế:</strong> Tự động đối soát giao dịch chuyển khoản VietQR / MoMo theo thời gian thực.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- SLIDE 13: TỔNG KẾT, HƯỚNG DẪN DEMO & Q&A                  -->
+        <!-- ========================================================= -->
+        <section class="slide" data-title="Tổng Kết & Q&A">
+            <div class="max-w-5xl mx-auto min-h-full flex flex-col justify-center items-center text-center space-y-7 py-6">
+                <span class="px-4 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-sky-300 text-xs font-mono font-bold uppercase tracking-widest">
+                    🎬 Kết thúc phần trình bày
+                </span>
+
+                <h2 class="text-4xl sm:text-5xl font-black text-white leading-tight">
+                    CẢM ƠN THẦY CÔ VÀ CÁC BẠN <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-cyan-300 to-blue-400">
+                        ĐÃ LẮNG NGHE!
+                    </span>
+                </h2>
+
+                <!-- Quick Demo Credentials -->
+                <div class="tech-card rounded-2xl p-6 w-full max-w-3xl text-left border border-slate-700/80 space-y-4">
+                    <div class="text-xs font-mono font-bold uppercase tracking-wider text-sky-400 text-center">
+                        ⚡ Thông Tin Chạy Demo Trực Tiếp (IntelliJ IDEA → <code>main.Main</code>)
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                        <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800">
+                            <div class="text-slate-400 font-semibold">Địa chỉ truy cập</div>
+                            <div class="font-mono font-bold text-sky-400 mt-1">http://localhost:8080</div>
+                        </div>
+                        <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800">
+                            <div class="text-slate-400 font-semibold">Cổng Nội Bộ (Admin / POS)</div>
+                            <div class="font-mono font-bold text-amber-300 mt-1">admin / 123456<br>staff01 / 123456</div>
+                        </div>
+                        <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800">
+                            <div class="text-slate-400 font-semibold">Khách hàng (SV / VIP)</div>
+                            <div class="font-mono font-bold text-emerald-400 mt-1">sv01 / 123456<br>vip01 / 123456</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3 pt-2">
+                    <button onclick="goToSlide(0)" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs uppercase tracking-wider border border-slate-700 transition">
+                        ↺ Xem lại từ đầu
+                    </button>
+                    <button onclick="toggleOverviewModal()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-400 text-slate-950 font-black text-xs uppercase tracking-wider shadow-lg transition">
+                        📑 Mở mục lục slide
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 3. THANH ĐIỀU HƯỚNG DƯỚI CÙNG -->
+    <footer class="fixed bottom-0 left-0 right-0 z-40 px-4 sm:px-8 py-3 bg-[#060B17]/90 backdrop-blur-md border-t border-slate-800/80 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+            <span id="slideCounter" class="font-mono text-xs sm:text-sm font-black text-sky-400">01 / 13</span>
+            <span id="slideTitleBadge" class="hidden sm:inline text-xs text-slate-400 font-semibold truncate max-w-xs">Trang Bìa &amp; Thành Viên Nhóm</span>
+        </div>
+
+        <!-- Dot Indicators -->
+        <div id="slideDots" class="hidden md:flex items-center gap-1.5"></div>
+
+        <!-- Prev / Next Buttons -->
+        <div class="flex items-center gap-2">
+            <button id="prevBtn" onclick="prevSlide()"
+                    class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-30 text-white font-bold text-xs border border-slate-700 transition">
+                &larr; Trước
+            </button>
+            <button id="nextBtn" onclick="nextSlide()"
+                    class="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-400 hover:from-blue-400 hover:to-cyan-300 disabled:opacity-30 text-slate-950 font-black text-xs transition">
+                Tiếp &rarr;
+            </button>
+        </div>
+    </footer>
+
+    <!-- 4. MODAL MỤC LỤC TỔNG QUAN -->
+    <div id="overviewModal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-[#0D1426] border border-slate-700 rounded-2xl max-w-4xl w-full max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+            <div class="px-5 py-4 border-b border-slate-800 flex items-center justify-between">
+                <h3 class="font-black text-sm uppercase tracking-wider text-sky-400">📑 Mục Lục Toàn Bộ 13 Slide</h3>
+                <button onclick="toggleOverviewModal()" class="text-2xl leading-none text-slate-400 hover:text-white">&times;</button>
+            </div>
+            <div id="overviewGrid" class="p-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
